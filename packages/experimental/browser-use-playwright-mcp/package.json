@@ -30,7 +30,7 @@
   "license": "MIT",
   "dependencies": {
     "@deepseek-ai/dsh-experimental-browser-use-runtime": "workspace:*",
-    "@playwright/mcp": "0.0.83"
+    "@playwright/mcp": "0.0.86"
   },
   "peerDependencies": {
     "@deepseek-ai/cordis": "workspace:~",
