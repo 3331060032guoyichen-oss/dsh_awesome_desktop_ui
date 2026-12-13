@@ -48,7 +48,7 @@
     "@deepseek-ai/schemastery": "workspace:~",
     "zod": "4.4.3",
     "@deepseek-ai/dsh-subprocess": "workspace:*",
-    "@puppeteer/browsers": "3.2.6"
+    "@puppeteer/browsers": "3.2.7"
   },
   "devDependencies": {
     "@deepseek-ai/cordis": "workspace:~",
