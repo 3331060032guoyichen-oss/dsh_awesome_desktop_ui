@@ -34,6 +34,7 @@ import { SearchResultItem } from './SearchResultItem.tsx'
 import { FLAT_SESSION_ORDER_KEY, type SessionGroupBy } from '../stores.ts'
 import { WorkspacePickFlow, type WorkspacePickFlowHandle } from '../WorkspacePicker.tsx'
 import css from './WorkspaceBrowser.module.css'
+import { WorkspaceHook } from './WorkspaceHook.tsx'
 
 /** Pause between the latest keystroke and a Host content-search request. */
 const SEARCH_DEBOUNCE_MS = 150
@@ -536,6 +537,7 @@ function SessionTree({
     // (WorkspaceBrowser.module.css).
       <div
         key={group.key}
+        data-workspace-hook-group={group.key}
         style={{ '--dsh-workspace-indent': `${depth * 12}px` } as CSSProperties}
         className={clsx(
           css.groupSection,
@@ -1481,10 +1483,9 @@ export function WorkspaceBrowser({
 
       {/* Always-mounted seat keeps the region's flex slot while the list
           itself is wide-only. */}
-      <div
-        ref={wide ? bindScrollerRef : undefined}
+      <WorkspaceHook
+        bindScrollerRef={wide ? bindScrollerRef : undefined}
         className={clsx(css.listArea, collapsed && css.collapsing)}
-        data-sidebar-list-area=""
       >
         {wide && normalizedQuery !== '' && (
           <SearchResults
@@ -1561,7 +1562,7 @@ export function WorkspaceBrowser({
               t={t}
             />
           ))}
-      </div>
+      </WorkspaceHook>
 
       {workspaceActionRequest !== null && <WorkspaceDialogs key={`${workspaceActionRequest.action}/${workspaceActionRequest.workspaceId}`}
         request={workspaceActionRequest} workspaces={workspaces} deleteWorkspace={deleteWorkspace}

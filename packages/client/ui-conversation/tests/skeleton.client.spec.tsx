@@ -44,10 +44,10 @@ const useResource = (() => ({ status: 'none' as const, value: undefined, failure
 
 const FactoryViewsTestContext = createContext<ConversationViewsProps | undefined>(undefined)
 
-function StableConversationViews() {
+function StableConversationViews({ studioTrace }: Pick<ConversationViewsProps, 'studioTrace'>) {
   const props = useContext(FactoryViewsTestContext)
   if (props === undefined) throw new Error('Factory views test context is missing')
-  return <>{props.renderSlot('conversation.session', {})}</>
+  return <>{props.renderSlot('conversation.session', studioTrace === undefined ? {} : { studioTrace })}</>
 }
 
 // jsdom implements no Range geometry (Lexical's scroll-into-view measures the
@@ -275,6 +275,7 @@ function mount(
     if (key === 'conversation.session') {
       return (
         <ConversationSession
+          {...owner}
           sessionId={SID}
           SessionProvider={({ children }) => children}
           useSession={useSession}
@@ -483,6 +484,37 @@ describe('Hero chrome', () => {
 })
 
 describe('ConversationRoot resident composer', () => {
+  it('remembers the desktop mouse preview toggle independently of fullscreen trajectory', async () => {
+    document.documentElement.dataset.desktopStudio = 'true'
+    vi.stubGlobal('matchMedia', () => ({ matches: false }))
+    try {
+      const open = () => mount(sessionSnapshotOf({ blank: false, running: true })).view
+      const first = open()
+      const toggle = first.getByRole('button', { name: '鼠标局部透视', pressed: true })
+      const body = first.container.querySelector<HTMLElement>('[data-studio-views]')!
+      fireEvent.pointerMove(body, { pointerType: 'mouse' })
+      expect(await first.findByTestId('view-trajectory')).toBeTruthy()
+      fireEvent.click(toggle)
+      fireEvent.pointerMove(body, { pointerType: 'mouse' })
+      expect(first.queryByTestId('view-trajectory')).toBeNull()
+      expect(fireEvent.wheel(body, { deltaY: 80 })).toBe(true)
+      first.unmount()
+
+      const second = open()
+      const disabled = second.getByRole('button', { name: '鼠标局部透视', pressed: false })
+      fireEvent.click(second.getByRole('button', { name: '轨迹' }))
+      expect(second.getByTestId('view-trajectory')).toBeTruthy()
+      fireEvent.click(second.getByRole('button', { name: '关闭轨迹' }))
+      expect(second.queryByTestId('view-trajectory')).toBeNull()
+      fireEvent.click(disabled)
+      fireEvent.pointerMove(second.container.querySelector('[data-studio-views]')!, { pointerType: 'mouse' })
+      expect(await second.findByTestId('view-trajectory')).toBeTruthy()
+    } finally {
+      delete document.documentElement.dataset.desktopStudio
+    }
+  })
+
+
   it('keeps global header navigation without selecting a Session', () => {
     const b = mount(sessionSnapshotOf(), [], undefined, { sessionId: undefined })
     expect(b.view.container.querySelector('header')).not.toBeNull()

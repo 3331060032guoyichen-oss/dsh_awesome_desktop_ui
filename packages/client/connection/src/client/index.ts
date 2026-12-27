@@ -233,7 +233,9 @@ function watchBrowserNetwork(controller: ConnectionController): () => void {
 export function installConnection(ctx: Context, options: ConnectionInstallOptions = {}): void {
   const pageLocation = options.location
   const transport = options.transport
-  const recovery = options.recovery ?? {}
+  const recovery = transport?.ownsHost === true
+    ? { ...options.recovery, followBrowserNetwork: false }
+    : options.recovery ?? {}
   const interactions = options.interactions ?? (pageLocation === undefined ? 'none' : 'answer')
   const rpc = transport?.rpc ?? createWebConnectionRpc(transport?.fetch, transport?.openStream)
   let generationSource: ConnectionGenerationSource | undefined

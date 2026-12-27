@@ -10,6 +10,7 @@ import type {
 } from '@deepseek-ai/dsh-client-ui-slots/client'
 import { CENTER_MIN, clampWidth, computeColumns, RIGHTBAR_DEFAULT_RATIO, RIGHTBAR_MAX_RATIO, RIGHTBAR_MIN, SIDEBAR_AUTO_COLLAPSE, SIDEBAR_COLLAPSED, SIDEBAR_DEFAULT, SIDEBAR_DRAWER_BREAKPOINT } from './columns.ts'
 import { DocumentTitle } from './DocumentTitle.tsx'
+import { SidebarVibe } from './SidebarVibe.tsx'
 import type { createLayoutStore } from './stores.ts'
 import css from './AppFrame.module.css'
 
@@ -317,7 +318,7 @@ export function AppFrame({
       />
       {drawer && <div className={css.drawerMask} data-sidebar-mask aria-hidden="true"
         onClick={drawerOpen ? () => { actions.toggleSidebar() } : undefined} />}
-      <div className={css.sidebarCol}
+      <div className={css.sidebarCol} data-sidebar-surface
         style={drawer ? { width: sidebarWidth } : undefined}
         {...inertProps(drawer && sidebarCollapsed)}>
         {sidebar}
@@ -334,6 +335,7 @@ export function AppFrame({
       <div className={css.overlayLayer} data-shell-overlay>
         {overlays}
       </div>
+      <SidebarVibe collapsed={sidebarCollapsed} viewport={viewport} width={cols.sidebar} />
       {leadingMounted && (
         <div className={css.leadingSeat} data-shell-leading {...inertProps(drawerOpen)}>
           {leading}

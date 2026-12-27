@@ -261,7 +261,7 @@ export function ChatView({
       )}
       <ChatAside renderSlot={renderSlot} />
       <div className={css.root} data-chat-following-tail={scroll.followingTail ? '' : undefined}>
-        <div ref={listRef} className={css.scroll} tabIndex={-1}>
+        <div ref={listRef} className={css.scroll} tabIndex={-1} data-chat-scroll="">
           <div ref={scroll.columnRef} className={css.column} data-chat-flow=""
             data-chat-motion={deferCompletedTurns && scroll.initialized
               && (running || motionTail || pendingInputs.length > 0) ? '' : undefined}>

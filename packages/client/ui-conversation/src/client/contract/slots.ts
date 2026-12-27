@@ -231,7 +231,7 @@ declare module '@deepseek-ai/dsh-client-ui-slots/client' {
     'conversation.session': {
       kind: 'single'
       scope: 'session'
-      owner: { view?: string }
+      owner: { view?: string; studioTrace?: StudioTracePresentation }
     }
     /** Resident navigation container, including when no Session is selected. */
     'conversation.header': { kind: 'single'; scope: 'session-maybe' }
@@ -442,7 +442,7 @@ declare module '@deepseek-ai/dsh-client-ui-slots/client' {
       inject: ConversationInjected
       locale: 'conversation'
       slots: {
-        views: { scope: 'session' }
+        views: { scope: 'session'; props: { studioTrace?: StudioTracePresentation } }
         widthControls: { scope: 'root'; props: ConversationWidthControlsInputProps }
       }
     }
@@ -561,6 +561,12 @@ export interface ConversationInjected {
     /** True while a mark is registered for the New Session workspace control. */
     workspaceMark: ObservableSnapshot<boolean>
   }
+  /** Root-owned Desktop visit state; new Sessions skip an already entered scene. */
+  studioVisit?: {
+    hasEntered: () => boolean
+    enter: () => void
+    opening?: { start: () => number; hasFinished: () => boolean; finish: () => void }
+  } | undefined
 }
 
 /** Business callbacks injected into the strict Session body. */
@@ -633,6 +639,14 @@ export interface ConversationSessionHeaderInjected {
 
 /** Owner share of the resident composer bar. */
 export interface ComposerBarOwnerProps {
+  /** Parent-owned desktop trajectory presentation. */
+  studioTrace?: {
+    readonly fullscreen: boolean
+    readonly label: string
+    readonly toggle: () => void
+    readonly previewEnabled: boolean
+    readonly togglePreview: () => void
+  }
   /** Hero uses centered placement; composer uses the active bottom placement. */
   variant: 'hero' | 'composer'
   /** Conversation content occurrence rendering this composer; an unaddressed document paste reaches the main one. */
@@ -672,6 +686,16 @@ export interface ComposerFileIntakeTarget {
  * @returns the disposer leaving the route; the last disposer removes the route's document listeners.
  */
 export type ComposerFileIntake = (target: ComposerFileIntakeTarget) => () => void
+
+/** Transient desktop trajectory controls owned by one resident content occurrence. */
+export interface StudioTracePresentation {
+  /** Mouse preview is independent of explicitly opening the full trajectory. */
+  readonly previewEnabled: boolean
+  readonly fullscreen: boolean
+  readonly title: string
+  readonly closeLabel: string
+  readonly close: () => void
+}
 
 /** Package-private operations injected into the resident composer bar. */
 export interface ComposerBarInjected {

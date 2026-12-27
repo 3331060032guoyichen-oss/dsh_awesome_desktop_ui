@@ -8,7 +8,7 @@ import { memo, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useStat
 import type { ChangeEvent, KeyboardEvent, MouseEvent } from 'react'
 import clsx from 'clsx'
 import {
-  focusWithoutRing, IconPlusOutlineMedium, IconTriangleRightFillRegular, IconWarningOutlineRegular, Toast, Tooltip,
+  Button, focusWithoutRing, IconPlusOutlineMedium, IconTriangleRightFillRegular, IconWarningOutlineRegular, Toast, Tooltip,
 } from '@deepseek-ai/dsh-client-ui-primitives/client'
 // Type-only: the `useMobile` standard prop merge.
 import type {} from '@deepseek-ai/dsh-client-ui-responsive/client'
@@ -31,6 +31,7 @@ import { resolveSubmitMode } from '../input/submission-policy.ts'
 import { attachmentErrorText, imageSizeText } from '../image-labels.ts'
 import { IMAGE_MEDIA_TYPES, isImageMediaType } from '../service.ts'
 import { ContextMeter } from './ContextMeter.tsx'
+import { ComposerWave } from './ComposerWave.tsx'
 import { observeControlRow } from './control-row-layout.ts'
 import css from './InputBar.module.css'
 
@@ -44,7 +45,7 @@ export const InputBar = memo(function InputBar({
   useAccess, useMobile, useDocumentPortal,
   useProjection, sessionId, variant, occurrence, disabled: inert = false, blocked,
   workspacePickerOpen = false, onRequestWorkspace,
-  placeholder, accessory,
+  placeholder, accessory, studioTrace,
 }: InputBarProps) {
   const input = useInput(s => s)
   const notice = useNotices(s => s)
@@ -466,6 +467,7 @@ export const InputBar = memo(function InputBar({
         onPointerDown={workspaceTrigger ? (e) => { e.stopPropagation() } : undefined}
         onMouseDown={onCardMouseDown}
       >
+        <ComposerWave />
         {sessionId !== undefined && (
           <div className={css.overlayAnchor} data-composer-overlay>{renderSlot('conversation.input.overlay', {})}</div>
         )}
@@ -510,6 +512,22 @@ export const InputBar = memo(function InputBar({
         />
         <div ref={rowRef} className={css.row}>
           <div className={css.tools} hidden={activity}>
+            {studioTrace !== undefined && <>
+              <button type="button" className={css.studioTraceButton} aria-pressed={studioTrace.fullscreen}
+                onClick={studioTrace.toggle}>{studioTrace.label}</button>
+              <Tooltip label={t(studioTrace.previewEnabled ? 'studio.disablePreview' : 'studio.enablePreview')} side="top">
+                <Button size="sm" variant="toolbar" className={css.previewButton} aria-label={t('studio.preview')}
+                  aria-pressed={studioTrace.previewEnabled} onClick={studioTrace.togglePreview}>
+                  <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+                    {studioTrace.previewEnabled ? <>
+                      <path d="M2 12Q12 -3 22 12Q12 27 2 12Z" />
+                      <circle cx="12" cy="12" r="3" />
+                    </> : <path d="M3 3L21 21M9 5Q16 3 22 12L19 16M6 7L2 12Q9 22 17 18M10 10A3 3 0 0 0 14 14" />}
+                  </svg>
+                </Button>
+              </Tooltip>
+            </>}
             <Tooltip label={t('input.commands')} side="top" delayMs={500} portal>
               <button
                 type="button"

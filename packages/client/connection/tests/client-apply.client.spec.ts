@@ -75,6 +75,36 @@ async function mount(recovery?: ConnectionRecoveryConfig): Promise<ConnectionHan
 }
 
 describe('connection client apply', () => {
+  it('keeps a healthy desktop loopback generation across browser network changes', async () => {
+    vi.useFakeTimers()
+    const browser = new BrowserNetworkProbe()
+    vi.stubGlobal('window', browser)
+    ;(globalThis as Win).__DSH_TRANSPORT__ = { ownsHost: true, streamBaseUrl: 'http://127.0.0.1:12345/' }
+    const handle = await mount()
+    const probe = installGeneration(handle)
+    const loop = handle.start({})
+    try {
+      await vi.advanceTimersByTimeAsync(0)
+      const first = handle.generation.getSnapshot()
+      expect(first).toBeDefined()
+      browser.setOnline(false)
+      browser.setOnline(true)
+      expect(handle.state.getSnapshot()).toBe('connected')
+      expect(handle.generation.getSnapshot()).toBe(first)
+
+      browser.setOnline(false)
+      probe.end()
+      await vi.advanceTimersByTimeAsync(0)
+      expect(handle.state.getSnapshot()).toBe('connecting')
+      await vi.advanceTimersByTimeAsync(500)
+      expect(handle.state.getSnapshot()).toBe('connected')
+      expect(handle.generation.getSnapshot()).not.toBe(first)
+    } finally {
+      loop.stop()
+    }
+  })
+
+
   it('uses Host-synced timing when Gateway starts without overrides', async () => {
     vi.useFakeTimers()
     const warnSpy = vi.spyOn(console, 'warn').mockImplementation(() => undefined)

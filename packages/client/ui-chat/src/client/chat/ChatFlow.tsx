@@ -8,6 +8,7 @@ import { ChatGroupSeat } from './ChatGroupSeat.tsx'
 import { PendingSteeringBubble, PendingSubmissionBubble } from './MessageItem.tsx'
 import { chatRenderKey } from './render-entry.ts'
 import { RunningStatus } from './RunningStatus.tsx'
+import { DesktopAiStatus } from './DesktopAiStatus.tsx'
 
 /** A local submission echo, or a Host-pending steering item without a local submission. */
 type PendingInput = ChatFlowSlotProps['pendingInputs'][number]
@@ -93,8 +94,10 @@ export const ChatFlow = memo(function ChatFlow({
   // the status slot (hidden) until its actions row takes the slot in the same commit.
   return [
     ...rows, ...leadingRows, ...openingRows,
-    ...running || holding ? [<RunningStatus key="running" startTime={runningStartTime} paused={disconnected}
-      holding={holding} t={t} />] : [],
+    ...document.documentElement.dataset.desktopStudio === 'true'
+      ? [<DesktopAiStatus key="running" useChat={useChat} useChatNode={useChatNode} running={running} paused={disconnected} t={t} />]
+      : running || holding ? [<RunningStatus key="running" startTime={runningStartTime} paused={disconnected}
+        holding={holding} t={t} />] : [],
     ...pendingRows,
   ]
 })

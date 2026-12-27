@@ -19,6 +19,10 @@
      outside a Conversation. */
   max-width: min(var(--dsh-chat-bubble-max-width, calc(748px * 0.702)), 82%);
 }
+
+:global([data-desktop-letter]) .userRow,
+:global([data-desktop-letter]) .userStack { align-items: stretch; }
+:global([data-desktop-letter]) .userStack { max-width: 100%; width: 100%; }
 .referenceSummary {
   color: var(--dsw-alias-label-tertiary);
   font-size: var(--dsh-content-font-size-secondary, 13px);

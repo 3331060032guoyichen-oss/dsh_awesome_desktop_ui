@@ -19,6 +19,7 @@ import type {
 } from './contract/slots.ts'
 import { FIXED_PANEL_ID } from './panel-pins.ts'
 import { createScrollHandoff } from './scroll-handoff.ts'
+import { installPanelMotion } from './panel-motion.ts'
 import css from './SidebarRoot.module.css'
 
 /** Wide-content unmount delay; matches the 150ms wide-content fade-out. */
@@ -53,12 +54,19 @@ function PanelRow({
   id, label, wide, unpinLabel, unpinTooltip, canUnpin, usePanelInfo, selectPanel, setPinned, trackEntryClick, renderFactorySlot,
 }: PanelRowProps) {
   const active = usePanelInfo(info => info.activePanelId === id)
+  const rowRef = useRef<HTMLButtonElement>(null)
+  const glyphRef = useRef<HTMLSpanElement>(null)
+  useEffect(() => {
+    if (document.documentElement.dataset.desktopStudio !== 'true') return
+    if ((id !== 'plugins' && id !== 'schedules') || rowRef.current === null || glyphRef.current === null) return
+    return installPanelMotion(rowRef.current, glyphRef.current, id === 'plugins' ? 240 : 90)
+  }, [id])
   const trailing = useId()
   return (
     <div className={clsx(css.panelEntry, wide && css.panelEntryWide, active && css.panelEntryActive)}>
       <Tooltip label={label} delayMs={500} disabled={wide}>
         <button
-          type="button"
+          ref={rowRef} type="button"
           className={css.panelRow}
           aria-label={label}
           aria-describedby={trailing}
@@ -69,7 +77,7 @@ function PanelRow({
             selectPanel(id)
           }}
         >
-          <span className={css.panelGlyph} aria-hidden="true">
+          <span ref={glyphRef} className={css.panelGlyph} aria-hidden="true">
             {renderFactorySlot('sidebar.panel.icon', { id, size: wide ? 16 : 18, active })}
           </span>
           {wide && (
@@ -110,7 +118,7 @@ function PanelMoreMenu({ wide, label, entries, onOpen, onPinnedChange, trackEntr
     <Menu open={open} onClose={onDismiss} portal autoFocus className={css.moreAnchor} listClassName={css.moreMenu}
       anchor={(
         <Tooltip label={label} delayMs={500} disabled={wide}>
-          <button type="button" className={css.panelRow} aria-label={label} aria-haspopup="menu" aria-expanded={open}
+          <button type="button" className={css.panelRow} data-panel-id="more" aria-label={label} aria-haspopup="menu" aria-expanded={open}
             onClick={() => {
               trackEntryClick({ menu_name: 'more', position: 'sidebar' })
               setOpen(value => !value)

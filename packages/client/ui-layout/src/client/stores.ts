@@ -115,7 +115,7 @@ export function createLayoutStore(saved?: unknown): EngineStoreHandle<LayoutStat
     init: (): LayoutState => ({
       panelInfo: { activePanelId: null },
       layoutInfo: {
-        sidebar: widths.sidebar,
+        sidebar: document.documentElement.dataset.desktopStudio === 'true' ? 0 : widths.sidebar,
         viewportWidth: window.innerWidth,
         narrowExpanded: false,
         rightbar: widths.rightbar,

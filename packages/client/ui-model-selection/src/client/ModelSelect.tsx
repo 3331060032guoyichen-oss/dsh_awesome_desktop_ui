@@ -24,6 +24,7 @@ import type { ModelLabelOwner, ModelMenuControls, ModelMenuPaneRef, ModelSelectI
 import css from './ModelSelect.module.css'
 import { TextSearchIndex } from '@deepseek-ai/dsh-util-text-search'
 import { pickerGroups } from './provider-order.ts'
+import { EffortSlider } from './EffortSlider.tsx'
 
 /** Which pane the dropdown shows: the root menu, one drilled-in list, or a plugin-owned detail pane. */
 type Pane =
@@ -141,6 +142,10 @@ export function ModelSelect(
   }, [reasoning, hidesOff, t])
   const { pending } = state
   const busy = pending !== null
+  const sliderEffort = pending !== null && pending.provider === state.current?.provider && pending.model === state.current.model
+    ? pending.reasoningEffort ?? reasoning?.defaultEffort
+    : effectiveEffort
+  const studioEffort = document.documentElement.dataset.desktopStudio === 'true' && effortChoices.length > 1
 
   const reload = (): void => {
     lastActionRef.current = 'load'
@@ -229,6 +234,51 @@ export function ModelSelect(
   }, [changeQuery])
   const dismissToast = useCallback((): void => { setToast(null) }, [])
 
+  const close = useCallback((restoreFocus = false): void => {
+    setOpen(false)
+    setPane(ROOT_PANE)
+    if (restoreFocus) queueMicrotask(() => { triggerRef.current?.focus() })
+  }, [])
+
+  const closeAfterSelection = useCallback((): void => {
+    setSelectionFocus(true)
+    close(true)
+  }, [close])
+
+  const drill = useCallback((next: DrilledPane): void => {
+    setQuery('')
+    setHighlightedIndex(null)
+    paneFocus.current = 'drill'
+    setPane(next)
+  }, [])
+
+  const settleSelection = useCallback((result: Awaited<ReturnType<ModelSelectInjected['select']>>, closeOnSuccess = true): void => {
+    if (result === undefined) return
+    if (result.ok) {
+      if (closeOnSuccess && rootRef.current !== null) closeAfterSelection()
+      return
+    }
+    const { error } = result
+    toastSeq.current += 1
+    setToast({
+      seq: toastSeq.current,
+      text: error.code === 'session/writer-held'
+        ? t('error.sessionInUse')
+        : t('error.action', { message: `${error.code}: ${error.message}` }),
+    })
+  }, [closeAfterSelection, t])
+
+  const showModels = useCallback(() => { drill(MODEL_PANE) }, [drill])
+  const showEfforts = useCallback(() => { drill(EFFORT_PANE) }, [drill])
+  const commitEffort = useCallback((index: number) => {
+    const choice = effortChoices[index]
+    if (choice === undefined || state.current === null) return
+    lastActionRef.current = 'select'
+    void select({ provider: state.current.provider, model: state.current.model,
+      ...choice.effort === undefined ? {} : { reasoningEffort: choice.effort },
+    }).then((result) => { settleSelection(result, false) })
+  }, [effortChoices, state.current, select, settleSelection])
+
   if (!available) return null
 
   const show = (): void => {
@@ -240,24 +290,6 @@ export function ModelSelect(
     setPane(currentChoice === undefined ? MODEL_PANE : ROOT_PANE)
     setOpen(true)
     reload()
-  }
-
-  const close = (restoreFocus = false): void => {
-    setOpen(false)
-    setPane(ROOT_PANE)
-    if (restoreFocus) queueMicrotask(() => { triggerRef.current?.focus() })
-  }
-
-  const closeAfterSelection = (): void => {
-    setSelectionFocus(true)
-    close(true)
-  }
-
-  const drill = (next: DrilledPane): void => {
-    setQuery('')
-    setHighlightedIndex(null)
-    paneFocus.current = 'drill'
-    setPane(next)
   }
 
   /** Leave a drilled pane for the root one, handing the keyboard back to its cell. */
@@ -355,7 +387,7 @@ export function ModelSelect(
         return
       }
       const checked = menuRef.current?.querySelector<HTMLElement>('[role="menuitemradio"][aria-checked="true"]:not([disabled])')
-      ;(checked ?? rows.find(item => !item.disabled))?.focus()
+      ;(checked ?? rows.find(item => !item.disabled) ?? menuRef.current?.querySelector<HTMLInputElement>('input[type="range"]'))?.focus()
       return
     }
     if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
@@ -372,28 +404,12 @@ export function ModelSelect(
     close()
   }
 
-  const settleSelection = (result: Awaited<ReturnType<ModelSelectInjected['select']>>): void => {
-    if (result === undefined) return
-    if (result.ok) {
-      if (rootRef.current !== null) closeAfterSelection()
-      return
-    }
-    const { error } = result
-    toastSeq.current += 1
-    setToast({
-      seq: toastSeq.current,
-      text: error.code === 'session/writer-held'
-        ? t('error.sessionInUse')
-        : t('error.action', { message: `${error.code}: ${error.message}` }),
-    })
-  }
-
   const submit = (selection: ModelSelection): void => {
     lastActionRef.current = 'select'
     // Disabled option rows cannot retain focus while a selection is pending.
     setSelectionFocus(true)
     triggerRef.current?.focus()
-    void select(selection).then(settleSelection)
+    void select(selection).then((result) => { settleSelection(result) })
   }
 
   const choose = (selection: ModelSelection): void => {
@@ -490,6 +506,7 @@ export function ModelSelect(
         title={triggerDescription}
         aria-busy={busy}
         data-selection-focus={selectionFocus ? '' : undefined}
+        data-effort-peak={studioEffort && effectiveEffort === effortChoices.at(-1)?.effort ? '' : undefined}
         onBlur={() => { setSelectionFocus(false) }}
         disabled={locked}
         onClick={() => {
@@ -505,6 +522,7 @@ export function ModelSelect(
             ? renderSlot('conversation.input.model.teamIcon', { size: 16 }, { fallback: modelsIcon })
             : modelsIcon}
         </span>
+        {studioEffort && <svg className={css.effortGlyph} viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M14 2 5 14h6l-1 8 9-13h-6z" fill="currentColor" /></svg>}
         <span className={css.triggerLabel}>
           {currentChoice === undefined ? modelLabel : renderModelLabel(currentChoice.group.provider, currentChoice.model, 'trigger', true)}
         </span>
@@ -524,7 +542,7 @@ export function ModelSelect(
           data-model-menu=""
           tabIndex={pane.kind === 'detail' ? -1 : undefined}
           id={`${id}-menu`}
-          className={clsx(css.menu, (pane.kind === 'root' || pane.kind === 'detail') && css.settingsMenu)}
+          className={clsx(css.menu, studioEffort && pane.kind === 'root' && css.studioMenu, (pane.kind === 'root' || pane.kind === 'detail') && css.settingsMenu)}
           style={anchorStyle}
           // A detail pane holds plugin controls and prose, not menu items.
           role={pane.kind === 'model' || pane.kind === 'detail' ? 'group' : 'menu'}
@@ -533,19 +551,29 @@ export function ModelSelect(
         >
           {pane.kind === 'root' && (
             <>
-              <button ref={itemRef()} type="button" role="menuitem" className={css.cell} onClick={() => { drill(MODEL_PANE) }}>
-                <span className={css.cellLabel}>{t('menu.model')}</span>
-                <span className={css.cellValue}>
-                  {currentChoice === undefined ? modelLabel : renderModelLabel(currentChoice.group.provider, currentChoice.model, 'menu', true)}
-                </span>
-                <IconChevronRightOutlineRegular className={css.cellChevron} />
-              </button>
-              {reasoning !== undefined && (
-                <button ref={itemRef()} type="button" role="menuitem" className={css.cell} onClick={() => { drill(EFFORT_PANE) }}>
-                  <span className={css.cellLabel}>{t('menu.effort')}</span>
-                  <span className={css.cellValue}>{effortLabel}</span>
+              {!studioEffort && <>
+                <button ref={itemRef()} type="button" role="menuitem" className={css.cell} onClick={() => { drill(MODEL_PANE) }}>
+                  <span className={css.cellLabel}>{t('menu.model')}</span>
+                  <span className={css.cellValue}>
+                    {currentChoice === undefined ? modelLabel : renderModelLabel(currentChoice.group.provider, currentChoice.model, 'menu', true)}
+                  </span>
                   <IconChevronRightOutlineRegular className={css.cellChevron} />
                 </button>
+                {reasoning !== undefined && (
+                  <button ref={itemRef()} type="button" role="menuitem" className={css.cell} onClick={() => { drill(EFFORT_PANE) }}>
+                    <span className={css.cellLabel}>{t('menu.effort')}</span>
+                    <span className={css.cellValue}>{effortLabel}</span>
+                    <IconChevronRightOutlineRegular className={css.cellChevron} />
+                  </button>
+                )}
+              </>}
+              {studioEffort && (
+                <EffortSlider key={`${state.current?.provider}/${state.current?.model}`}
+                  labels={effortChoices.map(choice => choice.label)}
+                  value={Math.max(0, effortChoices.findIndex(choice => choice.effort === sliderEffort))}
+                  label={t('menu.effort')} disabled={locked}
+                  modelLabel={modelLabel}
+                  onModel={showModels} onEffort={showEfforts} onCommit={commitEffort} />
               )}
               {renderSlot('conversation.input.model.options', { ...controls, openPane: (pane) => { drill({ kind: 'detail', pane }) } })}
             </>

@@ -5,9 +5,12 @@ import { workspaceDisplayTitle } from '@deepseek-ai/dsh-api-workspace-controller
 import type { ConversationContentProps, ConversationViewsProps, InputZone } from '../contract/slots.ts'
 import { HeroShell, WorkspaceChip, workspaceLabel } from './EmptyHero.tsx'
 import css from './ConversationRoot.module.css'
+import { DesktopStudio } from './DesktopStudio.tsx'
 
-function ConversationSessionView({ renderSlot }: ConversationViewsProps) {
-  return renderSlot('conversation.session', {})
+const TRACE_PREVIEW_KEY = 'dsh.desktopStudio.tracePreview'
+
+function ConversationSessionView({ renderSlot, studioTrace }: ConversationViewsProps) {
+  return renderSlot('conversation.session', { ...(studioTrace === undefined ? {} : { studioTrace }) })
 }
 
 function NoConversationWidthControls() {
@@ -26,6 +29,18 @@ export function ConversationContent(props: ConversationContentProps) {
     moveDraft, t, useFactorySlot,
   } = props
   const session = useSession(snapshot => snapshot)
+  const desktopStudio = props.variant === 'main' && document.documentElement.dataset.desktopStudio === 'true'
+  const [traceFullscreen, setTraceFullscreen] = useState(false)
+  const [previewEnabled, setPreviewEnabled] = useState(() => {
+    try { return desktopStudio && localStorage.getItem(TRACE_PREVIEW_KEY) !== 'off' }
+    catch { return desktopStudio }
+  })
+  const togglePreview = (): void => {
+    setPreviewEnabled(!previewEnabled)
+    try { localStorage.setItem(TRACE_PREVIEW_KEY, previewEnabled ? 'off' : 'on') }
+    catch { /* Keep the in-memory choice when storage is unavailable. */ }
+  }
+  useEffect(() => { setTraceFullscreen(false) }, [sessionId])
   const Views = useFactorySlot('views', ConversationSessionView)
   const WidthControls = useFactorySlot('widthControls', NoConversationWidthControls)
   const [body, setBody] = useState<HTMLDivElement | null>(null)
@@ -50,7 +65,7 @@ export function ConversationContent(props: ConversationContentProps) {
   const seatResizeRef = useCallback((seat: HTMLDivElement | null): void => {
     seatObserver.current?.disconnect()
     seatObserver.current = null
-    const scroller = seat?.parentElement ?? null
+    const scroller = seat?.parentElement?.querySelector<HTMLElement>('[data-studio-scroll]') ?? seat?.parentElement ?? null
     if (seat === null || scroller === null) return
     const content = scroller.closest<HTMLElement>('[data-conversation-content]')
     /* v8 ignore next -- the scroll body renders only inside the Conversation body. */
@@ -141,7 +156,7 @@ export function ConversationContent(props: ConversationContentProps) {
         },
         onClose: () => { setPickerOpen(false) },
       })}
-      {renderSlot('conversation.hero.agentPreset', {})}
+      {!desktopStudio && renderSlot('conversation.hero.agentPreset', {})}
       {sessionId === undefined ? null : <div className={css.heroOptions}>{renderSlot('conversation.hero.options', {})}</div>}
     </div>
   )
@@ -157,6 +172,10 @@ export function ConversationContent(props: ConversationContentProps) {
   // when both hold — picking a workspace is the earlier prerequisite.
   const blocked = !inert && composerBlock !== undefined
   const inputBar = renderSlot('conversation.composer.bar', {
+    ...(desktopStudio && sessionId !== undefined ? { studioTrace: {
+      previewEnabled, togglePreview,
+      fullscreen: traceFullscreen, label: t('studio.trace'), toggle: () => { setTraceFullscreen(value => !value) },
+    } } : {}),
     variant: hero ? 'hero' : 'composer',
     occurrence: props.variant,
     ...(inert
@@ -176,7 +195,7 @@ export function ConversationContent(props: ConversationContentProps) {
 
   const composerBar = (
     <div className={clsx(css.composerStack, hero && css.composerHero)}>
-      {hero && <HeroShell t={t} renderSlot={renderSlot} headline={props.headline} standalone={props.variant !== 'embedded'} />}
+      {hero && !desktopStudio && <HeroShell t={t} renderSlot={renderSlot} headline={props.headline} standalone={props.variant !== 'embedded'} />}
       {hero && heroWorkspaceRow}
       {zone !== undefined && renderSlot('conversation.input.dock', zone)}
       {inputBar}
@@ -208,9 +227,18 @@ export function ConversationContent(props: ConversationContentProps) {
       data-conversation-session={sessionId}
       data-conversation-region="chat"
       data-content-phase={phase}
+      data-desktop-letter={desktopStudio || undefined}
     >
-      {/* The frame wraps the scroll body in every phase, so leaving the home keeps the composer mounted. */}
-      {renderSlot('conversation.hero.frame', { hero: hero && props.variant !== 'embedded' }, {
+      {desktopStudio ? <>
+        <DesktopStudio t={t} hero={hero} studioVisit={props.studioVisit} />
+        <div className={css.scrollBody} data-studio-scroll="">
+          {hero && <div className={css.letterWelcome}><p>{t('studio.salutation')}</p><h1>{t('studio.invitation')}</h1></div>}
+          {sessionId === undefined ? null : <Views studioTrace={{
+            previewEnabled, fullscreen: traceFullscreen, title: t('studio.trace'), closeLabel: t('studio.closeTrace'), close: () => { setTraceFullscreen(false) },
+          }} />}
+        </div>
+        {composerSeat}
+      </> : renderSlot('conversation.hero.frame', { hero: hero && props.variant !== 'embedded' }, {
         children: (
           <div className={css.scrollBody} data-conversation-scroll="">
             {sessionId === undefined ? null : <Views />}

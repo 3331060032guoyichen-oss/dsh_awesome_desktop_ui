@@ -16,6 +16,7 @@ import {
 import type { WatchToolResult } from './watch-tool-result.ts'
 import { TrajectoryToolbar } from './TrajectoryToolbar.tsx'
 import { TrajectoryTimeline } from './TrajectoryTimeline.tsx'
+import { TrajectoryStory } from './TrajectoryStory.tsx'
 import {
   appendTrajectoryPartialLayout, deriveTrajectoryLayout,
   type TrajectoryTurnModel,
@@ -152,6 +153,9 @@ export function TrajectoryView({
   & InjectFace<TrajectoryViewInjected>
   & PropsLocale<'trajectory'>) {
   const [collapsedTurns, setCollapsedTurns] = useState<ReadonlySet<number>>(EMPTY_TURN_IDS)
+  const [presentation, setPresentation] = useState<'story' | 'records'>(() =>
+    document.documentElement.dataset.desktopStudio === 'true' ? 'story' : 'records')
+  const desktopStory = document.documentElement.dataset.desktopStudio === 'true'
   const [collapsedAssistants, setCollapsedAssistants] =
     useState<ReadonlySet<string>>(EMPTY_RECORD_IDS)
   const [collapsedTools, setCollapsedTools] = useState<ReadonlySet<string>>(EMPTY_RECORD_IDS)
@@ -209,6 +213,7 @@ export function TrajectoryView({
   const historyBaseSeq = nodes[0]?.seq ?? 0
   const partial = inspection.partial
   const runningCalls = inspection.runningCalls
+  const runningCallIds = useMemo(() => new Set(runningCalls.map(call => call.callId)), [runningCalls])
   const requests = inspection.requests
   const callSchemas = inspection.callSchemas
   const focus = viewRequest?.view === 'trajectory' ? viewRequest.focus : null
@@ -223,6 +228,7 @@ export function TrajectoryView({
         ? node.blocks.some(block => block.kind === 'tool-call' && block.callId === inspectCallId)
         : node.kind === 'tool-result' && containsCall([node], inspectCallId)),
   [completeInspection, inspectCallId, inspectRequestFocus])
+  useEffect(() => { if (focus !== null) setPresentation('records') }, [focus])
   useEffect(() => {
     if (inspectNodeIndex < 0 || inspectNodeIndex >= historyStartIndex) return
     setHistoryNodeLimit(limit => limit + historyStartIndex - inspectNodeIndex)
@@ -440,6 +446,10 @@ export function TrajectoryView({
   const handleTimelineRangeChange = useCallback((range: TrajectoryTimeRange | null) => {
     setTimelineSelection(range)
   }, [])
+  const inspectStory = useCallback((index: number) => {
+    setTimelineRecordSelection({ index })
+    setPresentation('records')
+  }, [])
   const handleTimelineRecordSelect = useCallback((index: number) => {
     setTimelineSelection(null)
     setTimelineRecordSelection({ index })
@@ -572,71 +582,87 @@ export function TrajectoryView({
   }, [hasResidentOlderHistory, loadOlder])
 
   return (
-    <div className={css.root}>
-      <TrajectoryToolbar
-        actualDuration={actualDuration}
-        onActualDurationChange={handleActualDurationChange}
-        actualTime={actualTime}
-        onActualTimeChange={handleActualTimeChange}
-        allTurnsCollapsed={allTurnsCollapsed}
-        onToggleAllTurns={toggleAllTurns}
-        allAssistantsCollapsed={allAssistantsCollapsed}
-        onToggleAllAssistants={toggleAllAssistants}
-        allSubCallsCollapsed={allSubCallsCollapsed}
-        onToggleAllSubCalls={toggleAllSubCalls}
-        searchQuery={searchQuery}
-        onSearchQueryChange={setSearchQuery}
-        t={t}
-      />
-      <TrajectoryTimeline
-        t={t}
+    <div className={css.root} data-conversation-composer-overlay="">
+      {desktopStory && <nav className={css.presentation} aria-label={t('story.presentation')}>
+        <button aria-pressed={presentation === 'story'} onClick={() => { setPresentation('story') }}>{t('story.title')}</button>
+        <button aria-pressed={presentation === 'records'} onClick={() => { setPresentation('records') }}>{t('story.records')}</button>
+      </nav>}
+      {presentation === 'story' ? <TrajectoryStory
         turns={timelineTurns}
-        mode={timelineMode}
-        range={timelineRange}
-        hasEarlierRecords={hasOlderHistory}
-        onLoadEarlier={loadEarlierHistory}
-        selectedIndex={selectedTimelineIndex}
-        searchMatchIndexes={searchMatchIndexes}
-        onRangeChange={handleTimelineRangeChange}
-        onRecordSelect={handleTimelineRecordSelect}
-        onRecordFocus={handleTimelineRecordFocus}
-      />
-      <div className={css.ledger}>
-        <TrajectoryTable
+        streamingCells={streamingCells}
+        runningCallIds={runningCallIds}
+        active={partial !== null || runningCalls.length > 0 || requests.some(request => request.status === 'running')}
+        loading={historyLoading || olderHistoryLoading}
+        hasOlder={hasOlderHistory}
+        loadOlder={loadEarlierHistory}
+        inspect={inspectStory}
+        t={t}
+      /> : <>
+        <TrajectoryToolbar
+          actualDuration={actualDuration}
+          onActualDurationChange={handleActualDurationChange}
+          actualTime={actualTime}
+          onActualTimeChange={handleActualTimeChange}
+          allTurnsCollapsed={allTurnsCollapsed}
+          onToggleAllTurns={toggleAllTurns}
+          allAssistantsCollapsed={allAssistantsCollapsed}
+          onToggleAllAssistants={toggleAllAssistants}
+          allSubCallsCollapsed={allSubCallsCollapsed}
+          onToggleAllSubCalls={toggleAllSubCalls}
+          searchQuery={searchQuery}
+          onSearchQueryChange={setSearchQuery}
           t={t}
-          watchToolResult={watchToolResult}
-          stringWrapping={jsonStringWrapping === undefined ? undefined : {
-            ...jsonStringWrapping,
-            label: t('record.wrapLines'),
-          }}
-          renderSlot={renderSlot}
-          loadImage={loadImage}
-          requestNumbers={requestNumbers}
-          turns={timelineTurns}
-          streamingCells={streamingCells}
-          timelineFocusIndexes={timelineFocusIndexes}
-          searchMatchIndexes={searchMatchIndexes}
-          onSelectedIndexChange={setSelectedTimelineIndex}
-          onRecordSelect={handleRecordSelect}
-          recordSelection={timelineRecordSelection}
-          recordFocus={timelineRecordFocus}
-          historyLoading={historyLoading}
-          olderHistoryLoading={olderHistoryLoading}
-          historyStartSeq={historyBaseSeq}
-          hasOlderRecords={hasOlderHistory}
-          onLoadOlder={loadEarlierHistory}
-          onClearSelection={clearTimelineSelection}
-          collapsedTurns={collapsedTurns}
-          onToggleTurn={toggleTurn}
-          collapsedAssistants={collapsedAssistants}
-          onToggleAssistant={toggleAssistant}
-          collapsedTools={collapsedTools}
-          onToggleTool={toggleTool}
-          inspectCallId={inspectCallId}
-          inspectRequest={inspectRequestFocus}
-          onInspectApplied={completeViewRequest}
         />
-      </div>
+        <TrajectoryTimeline
+          t={t}
+          turns={timelineTurns}
+          mode={timelineMode}
+          range={timelineRange}
+          hasEarlierRecords={hasOlderHistory}
+          onLoadEarlier={loadEarlierHistory}
+          selectedIndex={selectedTimelineIndex}
+          searchMatchIndexes={searchMatchIndexes}
+          onRangeChange={handleTimelineRangeChange}
+          onRecordSelect={handleTimelineRecordSelect}
+          onRecordFocus={handleTimelineRecordFocus}
+        />
+        <div className={css.ledger}>
+          <TrajectoryTable
+            t={t}
+            watchToolResult={watchToolResult}
+            stringWrapping={jsonStringWrapping === undefined ? undefined : {
+              ...jsonStringWrapping,
+              label: t('record.wrapLines'),
+            }}
+            renderSlot={renderSlot}
+            loadImage={loadImage}
+            requestNumbers={requestNumbers}
+            turns={timelineTurns}
+            streamingCells={streamingCells}
+            timelineFocusIndexes={timelineFocusIndexes}
+            searchMatchIndexes={searchMatchIndexes}
+            onSelectedIndexChange={setSelectedTimelineIndex}
+            onRecordSelect={handleRecordSelect}
+            recordSelection={timelineRecordSelection}
+            recordFocus={timelineRecordFocus}
+            historyLoading={historyLoading}
+            olderHistoryLoading={olderHistoryLoading}
+            historyStartSeq={historyBaseSeq}
+            hasOlderRecords={hasOlderHistory}
+            onLoadOlder={loadEarlierHistory}
+            onClearSelection={clearTimelineSelection}
+            collapsedTurns={collapsedTurns}
+            onToggleTurn={toggleTurn}
+            collapsedAssistants={collapsedAssistants}
+            onToggleAssistant={toggleAssistant}
+            collapsedTools={collapsedTools}
+            onToggleTool={toggleTool}
+            inspectCallId={inspectCallId}
+            inspectRequest={inspectRequestFocus}
+            onInspectApplied={completeViewRequest}
+          />
+        </div>
+      </>}
     </div>
   )
 }

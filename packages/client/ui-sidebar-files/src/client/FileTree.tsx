@@ -3,6 +3,7 @@
  * only when its names or directory kinds change.
  * @see [Reusable tree Factory](../../README.md#reusable-tree-factory)
  */
+import { FileHookRail } from './FileHookRail.tsx'
 import { memo, useMemo } from 'react'
 import type { ReactNode } from 'react'
 import clsx from 'clsx'
@@ -306,7 +307,9 @@ function FileTreeView({ t, useFactorySlot, ...input }: FactoryComponentPropsOf<'
   const levels = useMemo(() => levelsOf(input.entries, input.root), [input.entries, input.root])
   const expanded = useMemo(() => new Set(input.expanded), [input.expanded])
   const tree: TreeContext = { levels, expanded, input, t, Accessory }
-  return <ul className={css.level}><Level path={input.root} tree={tree} /></ul>
+  const list = <ul className={css.level}><Level path={input.root} tree={tree} /></ul>
+  if (document.documentElement.dataset.desktopStudio !== 'true') return list
+  return <FileHookRail selectedPath={input.current} revision={tree}>{list}</FileHookRail>
 }
 
 /**
