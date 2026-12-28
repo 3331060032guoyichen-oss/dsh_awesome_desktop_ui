@@ -32,7 +32,7 @@
   ],
   "license": "MIT",
   "dependencies": {
-    "@opentelemetry/api-logs": "0.222.0",
+    "@opentelemetry/api-logs": "0.223.0",
     "@deepseek-ai/schemastery": "workspace:~",
     "@deepseek-ai/dsh-host-environment": "workspace:*"
   },
