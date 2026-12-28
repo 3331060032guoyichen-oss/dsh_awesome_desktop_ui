@@ -68,7 +68,7 @@
     "@deepseek-ai/dsh-typert-protocol": "workspace:*",
     "@deepseek-ai/dsh-util-values": "workspace:*",
     "undici": "8.12.4",
-    "ws": "^8.18.3",
+    "ws": "^8.23.1",
     "zod": "4.6.6"
   },
   "peerDependencies": {
@@ -165,7 +165,7 @@
     "micromark-extension-gfm": "^3.0.0",
     "micromark-extension-math": "^3.1.0",
     "@types/mdast": "^4.0.4",
-    "@types/ws": "^8.18.1",
+    "@types/ws": "^8.18.2",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "@deepseek-ai/dsh-error": "workspace:*",
