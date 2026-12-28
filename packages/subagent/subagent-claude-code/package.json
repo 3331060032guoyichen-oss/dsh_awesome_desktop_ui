@@ -49,7 +49,7 @@
   },
   "dependencies": {
     "@anthropic-ai/claude-agent-sdk": "0.3.332",
-    "@anthropic-ai/sdk": "0.93.0",
+    "@anthropic-ai/sdk": "1.14.0",
     "@deepseek-ai/dsh-brand": "workspace:*",
     "@deepseek-ai/schemastery": "workspace:~",
     "@modelcontextprotocol/sdk": "^1.32.2",
