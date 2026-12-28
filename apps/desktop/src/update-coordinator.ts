@@ -103,6 +103,9 @@ export class DesktopUpdateCoordinator {
     this.updater.on('error', this.onError)
   }
 
+  /** Local builds without an update feed must not poll or report a failed check. */
+  get hasUpdateSource(): boolean { return this.enabled() }
+
   /** Latest observable state; complete download identity remains main-process-owned. */
   get state(): DesktopUpdateState { return this.current }
 
@@ -291,7 +294,7 @@ export class DesktopUpdateCoordinator {
     const generation = this.generation
     try {
       this.assertLive()
-      if (!this.enabled()) throw new Error('desktop update: this application has no packaged update source')
+      if (!this.hasUpdateSource) return this.current
       const result = await this.updater.checkForUpdates()
       if (generation !== this.generation || this.disposed) return this.current
       if (result === null) throw new Error('desktop update: no check result was returned')

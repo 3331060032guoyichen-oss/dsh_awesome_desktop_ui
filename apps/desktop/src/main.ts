@@ -1133,6 +1133,14 @@ async function main(): Promise<void> {
   let policyAuthenticationQueued = false
   /** Present check results only while their captured channel revision remains current. */
   const openUpdatePrompt = (manual = false): Promise<void> => {
+    if (!updates.hasUpdateSource && !isMandatory()) {
+      return ordinaryMessageBox({
+        type: 'info', title: locale.messages.updateCheckTitle,
+        message: formatDesktopMessage(locale.messages.updateCurrentDetail, { version: app.getVersion() }),
+        detail: locale.messages.updateManualOnly,
+        buttons: [locale.messages.updateAcknowledge], cancelId: 0,
+      }).then(() => {})
+    }
     if (channelState?.error !== undefined) {
       return showConfigurationError()
     }
@@ -1273,7 +1281,7 @@ async function main(): Promise<void> {
 
   const automaticCheck = (): void => {
     if (!quitting) void mandatoryPolicy?.check('foreground-or-resume').catch((error: unknown) => { console.error(error) })
-    if (!quitting) void updateSchedule.check().catch((error: unknown) => { console.error(error) })
+    if (!quitting && updates.hasUpdateSource) void updateSchedule.check().catch((error: unknown) => { console.error(error) })
   }
   powerMonitor.on('resume', automaticCheck)
   app.on('will-quit', () => {
