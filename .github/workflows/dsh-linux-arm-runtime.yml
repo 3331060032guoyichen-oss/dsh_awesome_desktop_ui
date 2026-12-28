@@ -53,7 +53,7 @@ jobs:
         with:
           name: dsh-runtime-input-${{ inputs.build-id }}
           path: input
-      - uses: actions/setup-python@v6.3.0
+      - uses: actions/setup-python@v7.1.0
         with:
           python-version: '3.12'
       - name: Build and smoke with the same toolkit stages as Linux x64
