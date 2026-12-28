@@ -80,7 +80,7 @@ jobs:
       - name: Configure the signing runner's writable .NET directory
         if: inputs.sign
         run: '"DOTNET_INSTALL_DIR=$env:RUNNER_TOOL_CACHE/dotnet" >> $env:GITHUB_ENV'
-      - uses: actions/setup-dotnet@v5.4.0
+      - uses: actions/setup-dotnet@v6
         with:
           dotnet-version: '10.0.x'
       - name: Record Windows CUA helper build inputs
