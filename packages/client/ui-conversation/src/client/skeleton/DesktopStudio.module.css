@@ -55,3 +55,22 @@
 @keyframes studioBreath { 0%, 100% { transform: none; } 43% { transform: translateY(-2.4px) scaleY(1.006); } 72% { transform: translateY(-.4px) scaleY(1.001); } }
 @keyframes studioHair { 0%, 100% { transform: none; } 38% { transform: translateX(calc(var(--studio-idle-direction, 1) * 2.8px)) rotate(calc(var(--studio-idle-direction, 1) * .35deg)); } 72% { transform: translateX(calc(var(--studio-idle-direction, 1) * -.65px)); } }
 @keyframes studioLeaves { 0%, 100% { transform: none; } 35% { transform: rotate(calc(var(--studio-idle-direction, 1) * 1deg)); } 68% { transform: rotate(calc(var(--studio-idle-direction, 1) * -.3deg)); } }
+
+/* Keep the lamp and its light in the same camera plane as the desk. */
+.host[data-period='night'] .parallax::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: center / contain no-repeat url('/assets/desktop-studio-lamp.svg');
+  pointer-events: none;
+  opacity: clamp(0, calc(var(--studio-stars) * 1.25), 1);
+}
+.host[data-period='night'] .paper {
+  z-index: 1;
+  color: #112e68;
+  text-shadow: 0 1px 1px #fff4cb55;
+}
+.host[data-period='night'] .invitation { opacity: .92; }
+.paper .greeting { font-weight: 600; letter-spacing: 4px; }
+.paper .invitation { font-size: 37px; letter-spacing: 1px; }
+.overhead::after { opacity: .34; }

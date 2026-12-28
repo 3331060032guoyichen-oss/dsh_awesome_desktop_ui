@@ -5,7 +5,8 @@ import { DESKTOP_IPC } from './ipc.ts'
 /** Mirror the workspace palette to the Windows native title bar overlay. */
 export function syncWindowsAppearance(): void {
   const probe = document.createElement('span')
-  probe.style.cssText = 'position:fixed;visibility:hidden;pointer-events:none;background-color:var(--dsw-specific-sidebar-fill);color:var(--dsw-alias-label-primary)'
+  probe.style.cssText = 'position:fixed;visibility:hidden;pointer-events:none;' +
+    'background-color:var(--dsh-windows-caption-fill, transparent);color:var(--dsh-windows-caption-ink, var(--dsw-alias-label-primary))'
   document.body.append(probe)
   const canvas = document.createElement('canvas')
   canvas.width = canvas.height = 1

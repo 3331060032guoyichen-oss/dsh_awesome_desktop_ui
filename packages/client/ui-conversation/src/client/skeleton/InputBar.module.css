@@ -103,8 +103,8 @@
   --dsh-chat-content-width: initial;
   --dsh-composer-card-max-width: initial;
 }
-:global([data-desktop-letter]) .card { height: 112px; flex: none; gap: 8px; border-radius: var(--dsw-radius-lg); }
-:global([data-desktop-letter]) .scroll { flex: 1; min-height: 0; }
+:global([data-desktop-letter]) .card { min-height: 112px; flex: none; gap: 8px; border-radius: var(--dsw-radius-lg); }
+:global([data-desktop-letter]) .scroll { flex: 1 0 auto; min-height: 48px; max-height: min(var(--dsh-composer-text-max-height, 336px), 32vh); }
 :global([data-desktop-letter]) .row { flex: none; flex-wrap: nowrap; gap: 8px; }
 :global([data-desktop-letter]) .root { width: 100%; box-sizing: border-box; min-width: 0; }
 :global([data-desktop-letter]) .dock { flex: none; flex-wrap: wrap; min-height: 24px; gap: 4px 12px; }
@@ -113,7 +113,7 @@
 .previewButton { width: 28px; flex: none; padding: 0; }
 .previewButton[aria-pressed='true'],
 .studioTraceButton[aria-pressed='true'] { background: var(--dsw-alias-interactive-bg-hover); }
-@media (max-width: 700px) { :global([data-desktop-letter]) .card { height: 108px; } :global([data-desktop-letter]) .tools { gap: 4px; } :global([data-desktop-letter]) .modes { gap: 4px; } }
+@media (max-width: 700px) { :global([data-desktop-letter]) .card { min-height: 108px; } :global([data-desktop-letter]) .tools { gap: 4px; } :global([data-desktop-letter]) .modes { gap: 4px; } }
 
 @media (pointer: coarse) {
   .card {

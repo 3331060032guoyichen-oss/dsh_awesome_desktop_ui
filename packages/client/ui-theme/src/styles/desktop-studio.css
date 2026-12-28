@@ -214,3 +214,46 @@ html[data-desktop-studio='true'] body { cursor: var(--dsw-studio-cursor); }
 html[data-desktop-studio='true'] :is(button, [role='button'], a[href], summary):not(:disabled):not([aria-disabled='true']) { cursor: var(--dsw-studio-cursor); }
 html[data-desktop-studio='true'] :is(button, [role='button'], a[href], summary):not(:disabled):not([aria-disabled='true']):active { cursor: var(--dsw-studio-cursor-pressed); }
 html[data-desktop-studio='true'] :is(textarea, [contenteditable='true'], [contenteditable='true'] *, input[type='text'], input[type='search'], input[type='email'], input[type='url'], input[type='password'], input[type='number']) { cursor: text; }
+
+/* Treat the conversation as a continuous sheet of paper. */
+html[data-desktop-studio='true'] [data-desktop-letter] {
+  --dsw-specific-bubble: transparent;
+  --dsw-studio-overhead-paper: linear-gradient(110deg, #f8f4e9, #f5f0e3 55%, #efe8d9);
+  --dsw-alias-label-primary: #193462;
+  --dsw-alias-label-secondary: #506486;
+  --dsw-alias-label-caption: #687790;
+  --dsw-specific-input-major: #fffdf6;
+  --dsw-alias-border-l2: #183b722b;
+  --dsh-composer-card-max-width: 976px;
+}
+html[data-desktop-studio='true'] body[data-ds-dark-theme] [data-desktop-letter] {
+  --dsw-studio-overhead-paper: linear-gradient(110deg, #17213c, #141e38);
+  --dsw-alias-label-primary: #ede9dd;
+  --dsw-alias-label-secondary: #c0c9dd;
+  --dsw-alias-label-caption: #9caecf;
+  --dsw-specific-input-major: #202d4b;
+  --dsw-alias-border-l2: #b6c9ff30;
+}
+html[data-desktop-studio='true'] [data-desktop-letter] [data-message-bubble] {
+  background: transparent;
+  border-radius: 0;
+  padding: 3px 0 3px 16px;
+  border-inline-start: 2px solid color-mix(in srgb, var(--dsw-alias-label-primary) 35%, transparent);
+}
+html[data-desktop-studio='true'] [data-desktop-letter] [data-chat-flow] {
+  margin-inline: auto;
+  background: transparent;
+}
+html[data-desktop-studio='true'] [data-desktop-letter] [data-chat-group-part='response'] :where([data-streaming], p, ul, ol, li, strong, em) {
+  background-color: transparent;
+}
+html[data-desktop-studio='true'] [data-desktop-letter] [data-chat-group-part='response'] :where(p, li) {
+  line-height: 1.8;
+}
+html[data-desktop-studio='true'] [data-desktop-letter] [data-composer-card] {
+  border-radius: 18px;
+  box-shadow: inset 0 0 0 1px var(--dsw-alias-border-l2), 0 4px 14px #1126490a;
+}
+html[data-desktop-studio='true'] [data-desktop-letter] [data-composer-card]:focus-within {
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--dsw-alias-label-primary) 35%, transparent), 0 6px 20px #1126490d;
+}
