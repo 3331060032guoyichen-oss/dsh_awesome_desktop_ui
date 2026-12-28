@@ -239,8 +239,8 @@ importers:
         specifier: ^4.0.0
         version: 4.0.0
       '@types/ws':
-        specifier: ^8.18.1
-        version: 8.18.1
+        specifier: ^8.18.2
+        version: 8.18.2
       '@vitest/coverage-v8':
         specifier: ^4.1.11
         version: 4.1.11(vitest@4.1.11)
@@ -356,8 +356,8 @@ importers:
         specifier: ^4.1.11
         version: 4.1.11(@opentelemetry/api@1.10.0)(@types/node@26.6.11)(@vitest/coverage-v8@4.1.11)(happy-dom@20.11.6)(jsdom@29.1.1(@noble/hashes@2.4.0))(vite@8.2.2(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.13)(yaml@2.9.0))
       ws:
-        specifier: ^8.18.3
-        version: 8.21.3
+        specifier: ^8.23.1
+        version: 8.23.1
       zod:
         specifier: 4.6.6
         version: 4.6.6
@@ -810,8 +810,8 @@ importers:
         specifier: ^4.0.9
         version: 4.0.9
       '@types/ws':
-        specifier: 8.18.1
-        version: 8.18.1
+        specifier: 8.18.2
+        version: 8.18.2
       ajv:
         specifier: ^8.20.0
         version: 8.20.0
@@ -819,8 +819,8 @@ importers:
         specifier: ^10.0.1
         version: 10.0.1
       ws:
-        specifier: 8.21.3
-        version: 8.21.3
+        specifier: 8.23.1
+        version: 8.23.1
 
   apps/desktop:
     dependencies:
@@ -840,8 +840,8 @@ importers:
         specifier: ^7.8.5
         version: 7.8.5
       ws:
-        specifier: ^8.21.3
-        version: 8.21.3
+        specifier: ^8.23.1
+        version: 8.23.1
     devDependencies:
       '@deepseek-ai/dsh-app-boot':
         specifier: workspace:*
@@ -934,8 +934,8 @@ importers:
         specifier: ^7.8.0
         version: 7.8.0
       '@types/ws':
-        specifier: ^8.18.1
-        version: 8.18.1
+        specifier: ^8.18.2
+        version: 8.18.2
       app-builder-lib:
         specifier: 26.17.0
         version: 26.17.0(patch_hash=b70dc2a2a78ffabb80a4f14fafc7c103237f2b0a207e1f296fa1c1387ea29348)(dmg-builder@26.17.0)(electron-builder-squirrel-windows@26.17.0)(supports-color@9.4.0)
@@ -1091,11 +1091,11 @@ importers:
         specifier: workspace:*
         version: link:../../packages/util/workspace-path
       '@types/ws':
-        specifier: ^8.18.1
-        version: 8.18.1
+        specifier: ^8.18.2
+        version: 8.18.2
       ws:
-        specifier: ^8.21.3
-        version: 8.21.3
+        specifier: ^8.23.1
+        version: 8.23.1
 
   apps/desktop-publisher:
     dependencies:
@@ -1273,8 +1273,8 @@ importers:
         specifier: ^26.6.11
         version: 26.6.11
       '@types/ws':
-        specifier: 8.18.1
-        version: 8.18.1
+        specifier: 8.18.2
+        version: 8.18.2
       fflate:
         specifier: ^0.8.2
         version: 0.8.3
@@ -1303,8 +1303,8 @@ importers:
         specifier: ^4.1.11
         version: 4.1.11(@opentelemetry/api@1.10.0)(@types/node@26.6.11)(@vitest/coverage-v8@4.1.11)(happy-dom@20.11.6)(jsdom@29.1.1(@noble/hashes@2.4.0))(vite@6.4.3(@types/node@26.6.11)(jiti@2.7.0)(lightningcss@1.33.0)(tsx@4.23.13)(yaml@2.9.0))
       ws:
-        specifier: 8.21.3
-        version: 8.21.3
+        specifier: 8.23.1
+        version: 8.23.1
       zod:
         specifier: 4.6.6
         version: 4.6.6
@@ -1815,8 +1815,8 @@ importers:
         specifier: link:../../../vendor/schemastery
         version: link:../../../vendor/schemastery
       ws:
-        specifier: ^8.21.3
-        version: 8.21.3
+        specifier: ^8.23.1
+        version: 8.23.1
     devDependencies:
       '@deepseek-ai/cordis':
         specifier: workspace:~
@@ -1846,8 +1846,8 @@ importers:
         specifier: workspace:*
         version: link:../../util/crypto
       '@types/ws':
-        specifier: ^8.18.1
-        version: 8.18.1
+        specifier: ^8.18.2
+        version: 8.18.2
       zod:
         specifier: 4.6.6
         version: 4.6.6
@@ -14757,8 +14757,8 @@ importers:
         specifier: ^2.2.1
         version: 2.2.1(supports-color@9.4.0)
       ws:
-        specifier: ^8.21.3
-        version: 8.21.3
+        specifier: ^8.23.1
+        version: 8.23.1
       yaml:
         specifier: ^2.4.2
         version: 2.9.0
@@ -14836,8 +14836,8 @@ importers:
         specifier: ^2.2.0
         version: 2.2.0
       '@types/ws':
-        specifier: ^8.18.1
-        version: 8.18.1
+        specifier: ^8.18.2
+        version: 8.18.2
       chrome-devtools-frontend:
         specifier: 1.0.1756123
         version: 1.0.1756123
@@ -14900,8 +14900,8 @@ importers:
         specifier: 8.12.4
         version: 8.12.4
       ws:
-        specifier: ^8.18.3
-        version: 8.21.3
+        specifier: ^8.23.1
+        version: 8.23.1
       zod:
         specifier: 4.6.6
         version: 4.6.6
@@ -15156,8 +15156,8 @@ importers:
         specifier: ^4.0.4
         version: 4.0.4
       '@types/ws':
-        specifier: ^8.18.1
-        version: 8.18.1
+        specifier: ^8.18.2
+        version: 8.18.2
       mdast-util-from-markdown:
         specifier: ^2.1.0
         version: 2.1.0(supports-color@9.4.0)
@@ -15698,10 +15698,10 @@ importers:
         version: link:../../../vendor/schemastery
       '@earendil-works/pi-ai':
         specifier: ^1.11.0
-        version: 1.11.0(patch_hash=ea28b0076c337ea67a1d01770a0b0721856143f595eb6ce3db9ea5699bb899da)(@modelcontextprotocol/sdk@1.32.2(supports-color@9.4.0)(zod@4.6.6))(@smithy/signature-v4@5.7.4)(google-auth-library@10.7.0(supports-color@9.4.0))(supports-color@9.4.0)(undici@8.12.4)(ws@8.21.3)(zod@4.6.6)
+        version: 1.11.0(patch_hash=ea28b0076c337ea67a1d01770a0b0721856143f595eb6ce3db9ea5699bb899da)(@modelcontextprotocol/sdk@1.32.2(supports-color@9.4.0)(zod@4.6.6))(@smithy/signature-v4@5.7.4)(google-auth-library@10.7.0(supports-color@9.4.0))(supports-color@9.4.0)(undici@8.12.4)(ws@8.23.1)(zod@4.6.6)
       '@earendil-works/pi-coding-agent':
         specifier: ^1.11.0
-        version: 1.11.0(@modelcontextprotocol/sdk@1.32.2(supports-color@9.4.0)(zod@4.6.6))(@smithy/signature-v4@5.7.4)(google-auth-library@10.7.0(supports-color@9.4.0))(supports-color@9.4.0)(ws@8.21.3)(zod@4.6.6)
+        version: 1.11.0(@modelcontextprotocol/sdk@1.32.2(supports-color@9.4.0)(zod@4.6.6))(@smithy/signature-v4@5.7.4)(google-auth-library@10.7.0(supports-color@9.4.0))(supports-color@9.4.0)(ws@8.23.1)(zod@4.6.6)
       cross-spawn:
         specifier: ^7.0.6
         version: 7.0.6
@@ -15717,7 +15717,7 @@ importers:
     devDependencies:
       '@botiverse/oar':
         specifier: 0.67.0
-        version: 0.67.0(patch_hash=65de2ca1966421e30893d8d4fed6a3d88e4247e131e7575fe791246e594538d6)(@modelcontextprotocol/sdk@1.32.2(supports-color@9.4.0)(zod@4.6.6))(@smithy/signature-v4@5.7.4)(google-auth-library@10.7.0(supports-color@9.4.0))(supports-color@9.4.0)(ws@8.21.3)(zod@4.6.6)
+        version: 0.67.0(patch_hash=65de2ca1966421e30893d8d4fed6a3d88e4247e131e7575fe791246e594538d6)(@modelcontextprotocol/sdk@1.32.2(supports-color@9.4.0)(zod@4.6.6))(@smithy/signature-v4@5.7.4)(google-auth-library@10.7.0(supports-color@9.4.0))(supports-color@9.4.0)(ws@8.23.1)(zod@4.6.6)
       '@deepseek-ai/cordis':
         specifier: workspace:~
         version: link:../../../vendor/cordis
@@ -18891,7 +18891,7 @@ importers:
         version: link:../../../vendor/schemastery
       '@earendil-works/pi-ai':
         specifier: ^1.11.0
-        version: 1.11.0(patch_hash=ea28b0076c337ea67a1d01770a0b0721856143f595eb6ce3db9ea5699bb899da)(@modelcontextprotocol/sdk@1.32.2(supports-color@9.4.0)(zod@4.6.6))(@smithy/signature-v4@5.7.4)(google-auth-library@10.7.0(supports-color@9.4.0))(supports-color@9.4.0)(undici@6.29.1)(ws@8.21.3)(zod@4.6.6)
+        version: 1.11.0(patch_hash=ea28b0076c337ea67a1d01770a0b0721856143f595eb6ce3db9ea5699bb899da)(@modelcontextprotocol/sdk@1.32.2(supports-color@9.4.0)(zod@4.6.6))(@smithy/signature-v4@5.7.4)(google-auth-library@10.7.0(supports-color@9.4.0))(supports-color@9.4.0)(undici@6.29.1)(ws@8.23.1)(zod@4.6.6)
     devDependencies:
       '@deepseek-ai/cordis':
         specifier: workspace:~
@@ -25644,7 +25644,7 @@ importers:
         version: link:../../schemastery
       '@fuman/node':
         specifier: 0.0.23
-        version: 0.0.23(ws@8.21.3)
+        version: 0.0.23(ws@8.23.1)
       '@mtcute/core':
         specifier: ^0.32.7
         version: 0.32.8
@@ -29192,6 +29192,9 @@ packages:
 
   '@types/ws@8.18.1':
     resolution: {integrity: sha512-ThVF6DCVhA8kUGy+aazFQ4kXQ7E1Ty7A3ypFOe0IcJV8O/M511G99AW24irKrW56Wt44yG9+ij8FaqoBGkuBXg==}
+
+  '@types/ws@8.18.2':
+    resolution: {integrity: sha512-67MQl+fpWKVTT1NYdnmo3U4sc/xPo/zQBncVnI74qmQa0z/b+1g6iYqNmGCPbxO+zz2aklb08a0oHfegiVd0/w==}
 
   '@types/yauzl@2.10.3':
     resolution: {integrity: sha512-oJoftv0LSuaDZE3Le4DbKX+KS9G36NzOeSap90UIK0yMA/NhKJhqlSGtNDORNRaIbQfzjXDrQa0ytJ6mNRGz/Q==}
@@ -33979,8 +33982,8 @@ packages:
       utf-8-validate:
         optional: true
 
-  ws@8.21.3:
-    resolution: {integrity: sha512-201TZ/kPWxoPr/OKWjquZR1SWKXcvxdH+e1xrx89b3YbmzLMFCLfnaG1HFIgWzJOEWZ7MvpK++odZufgYR50Rw==}
+  ws@8.23.1:
+    resolution: {integrity: sha512-1rzWDSN0NOi3tpwgHsQExjWRoKUGtjCkJ2gZRaaRtzhYLboMytOI9pj9PU7yCgY37auqdd4OyLofZDbkeuZmPA==}
     engines: {node: '>=10.0.0'}
     peerDependencies:
       bufferutil: ^4.0.1
@@ -34583,11 +34586,11 @@ snapshots:
 
   '@borewit/text-codec@0.2.3': {}
 
-  '@botiverse/oar@0.67.0(patch_hash=65de2ca1966421e30893d8d4fed6a3d88e4247e131e7575fe791246e594538d6)(@modelcontextprotocol/sdk@1.32.2(supports-color@9.4.0)(zod@4.6.6))(@smithy/signature-v4@5.7.4)(google-auth-library@10.7.0(supports-color@9.4.0))(supports-color@9.4.0)(ws@8.21.3)(zod@4.6.6)':
+  '@botiverse/oar@0.67.0(patch_hash=65de2ca1966421e30893d8d4fed6a3d88e4247e131e7575fe791246e594538d6)(@modelcontextprotocol/sdk@1.32.2(supports-color@9.4.0)(zod@4.6.6))(@smithy/signature-v4@5.7.4)(google-auth-library@10.7.0(supports-color@9.4.0))(supports-color@9.4.0)(ws@8.23.1)(zod@4.6.6)':
     dependencies:
       '@agentclientprotocol/sdk': 1.4.0(zod@4.6.6)
-      '@earendil-works/pi-ai': 1.11.0(patch_hash=ea28b0076c337ea67a1d01770a0b0721856143f595eb6ce3db9ea5699bb899da)(@modelcontextprotocol/sdk@1.32.2(supports-color@9.4.0)(zod@4.6.6))(@smithy/signature-v4@5.7.4)(google-auth-library@10.7.0(supports-color@9.4.0))(supports-color@9.4.0)(undici@8.12.4)(ws@8.21.3)(zod@4.6.6)
-      '@earendil-works/pi-coding-agent': 1.11.0(@modelcontextprotocol/sdk@1.32.2(supports-color@9.4.0)(zod@4.6.6))(@smithy/signature-v4@5.7.4)(google-auth-library@10.7.0(supports-color@9.4.0))(supports-color@9.4.0)(ws@8.21.3)(zod@4.6.6)
+      '@earendil-works/pi-ai': 1.11.0(patch_hash=ea28b0076c337ea67a1d01770a0b0721856143f595eb6ce3db9ea5699bb899da)(@modelcontextprotocol/sdk@1.32.2(supports-color@9.4.0)(zod@4.6.6))(@smithy/signature-v4@5.7.4)(google-auth-library@10.7.0(supports-color@9.4.0))(supports-color@9.4.0)(undici@8.12.4)(ws@8.23.1)(zod@4.6.6)
+      '@earendil-works/pi-coding-agent': 1.11.0(@modelcontextprotocol/sdk@1.32.2(supports-color@9.4.0)(zod@4.6.6))(@smithy/signature-v4@5.7.4)(google-auth-library@10.7.0(supports-color@9.4.0))(supports-color@9.4.0)(ws@8.23.1)(zod@4.6.6)
       cross-spawn: 7.0.6
       undici: 8.12.4
       which: 2.0.2
@@ -34922,9 +34925,9 @@ snapshots:
     transitivePeerDependencies:
       - '@algolia/client-search'
 
-  '@earendil-works/pi-agent-core@1.11.0(@modelcontextprotocol/sdk@1.32.2(supports-color@9.4.0)(zod@4.6.6))(@smithy/signature-v4@5.7.4)(google-auth-library@10.7.0(supports-color@9.4.0))(supports-color@9.4.0)(undici@8.12.4)(ws@8.21.3)(zod@4.6.6)':
+  '@earendil-works/pi-agent-core@1.11.0(@modelcontextprotocol/sdk@1.32.2(supports-color@9.4.0)(zod@4.6.6))(@smithy/signature-v4@5.7.4)(google-auth-library@10.7.0(supports-color@9.4.0))(supports-color@9.4.0)(undici@8.12.4)(ws@8.23.1)(zod@4.6.6)':
     dependencies:
-      '@earendil-works/pi-ai': 1.11.0(patch_hash=ea28b0076c337ea67a1d01770a0b0721856143f595eb6ce3db9ea5699bb899da)(@modelcontextprotocol/sdk@1.32.2(supports-color@9.4.0)(zod@4.6.6))(@smithy/signature-v4@5.7.4)(google-auth-library@10.7.0(supports-color@9.4.0))(supports-color@9.4.0)(undici@8.12.4)(ws@8.21.3)(zod@4.6.6)
+      '@earendil-works/pi-ai': 1.11.0(patch_hash=ea28b0076c337ea67a1d01770a0b0721856143f595eb6ce3db9ea5699bb899da)(@modelcontextprotocol/sdk@1.32.2(supports-color@9.4.0)(zod@4.6.6))(@smithy/signature-v4@5.7.4)(google-auth-library@10.7.0(supports-color@9.4.0))(supports-color@9.4.0)(undici@8.12.4)(ws@8.23.1)(zod@4.6.6)
       '@earendil-works/pi-schema': 1.11.0
     transitivePeerDependencies:
       - '@modelcontextprotocol/sdk'
@@ -34939,7 +34942,7 @@ snapshots:
       - ws
       - zod
 
-  '@earendil-works/pi-ai@1.11.0(patch_hash=ea28b0076c337ea67a1d01770a0b0721856143f595eb6ce3db9ea5699bb899da)(@modelcontextprotocol/sdk@1.32.2(supports-color@9.4.0)(zod@4.6.6))(@smithy/signature-v4@5.7.4)(google-auth-library@10.7.0(supports-color@9.4.0))(supports-color@9.4.0)(undici@6.29.1)(ws@8.21.3)(zod@4.6.6)':
+  '@earendil-works/pi-ai@1.11.0(patch_hash=ea28b0076c337ea67a1d01770a0b0721856143f595eb6ce3db9ea5699bb899da)(@modelcontextprotocol/sdk@1.32.2(supports-color@9.4.0)(zod@4.6.6))(@smithy/signature-v4@5.7.4)(google-auth-library@10.7.0(supports-color@9.4.0))(supports-color@9.4.0)(undici@6.29.1)(ws@8.23.1)(zod@4.6.6)':
     dependencies:
       '@anthropic-ai/sdk': 0.129.0(zod@4.6.6)
       '@aws-sdk/client-bedrock-runtime': 3.1127.0
@@ -34950,7 +34953,7 @@ snapshots:
       '@smithy/node-http-handler': 4.12.1
       http-proxy-agent: 9.1.0(supports-color@9.4.0)
       https-proxy-agent: 9.1.0(supports-color@9.4.0)
-      openai: 7.59.0(@aws-sdk/credential-provider-node@3.972.82)(@smithy/signature-v4@5.7.4)(google-auth-library@10.7.0(supports-color@9.4.0))(undici@6.29.1)(ws@8.21.3)(zod@4.6.6)
+      openai: 7.59.0(@aws-sdk/credential-provider-node@3.972.82)(@smithy/signature-v4@5.7.4)(google-auth-library@10.7.0(supports-color@9.4.0))(undici@6.29.1)(ws@8.23.1)(zod@4.6.6)
       partial-json: 0.1.7
     transitivePeerDependencies:
       - '@modelcontextprotocol/sdk'
@@ -34965,7 +34968,7 @@ snapshots:
       - ws
       - zod
 
-  '@earendil-works/pi-ai@1.11.0(patch_hash=ea28b0076c337ea67a1d01770a0b0721856143f595eb6ce3db9ea5699bb899da)(@modelcontextprotocol/sdk@1.32.2(supports-color@9.4.0)(zod@4.6.6))(@smithy/signature-v4@5.7.4)(google-auth-library@10.7.0(supports-color@9.4.0))(supports-color@9.4.0)(undici@8.12.4)(ws@8.21.3)(zod@4.6.6)':
+  '@earendil-works/pi-ai@1.11.0(patch_hash=ea28b0076c337ea67a1d01770a0b0721856143f595eb6ce3db9ea5699bb899da)(@modelcontextprotocol/sdk@1.32.2(supports-color@9.4.0)(zod@4.6.6))(@smithy/signature-v4@5.7.4)(google-auth-library@10.7.0(supports-color@9.4.0))(supports-color@9.4.0)(undici@8.12.4)(ws@8.23.1)(zod@4.6.6)':
     dependencies:
       '@anthropic-ai/sdk': 0.129.0(zod@4.6.6)
       '@aws-sdk/client-bedrock-runtime': 3.1127.0
@@ -34976,7 +34979,7 @@ snapshots:
       '@smithy/node-http-handler': 4.12.1
       http-proxy-agent: 9.1.0(supports-color@9.4.0)
       https-proxy-agent: 9.1.0(supports-color@9.4.0)
-      openai: 7.59.0(@aws-sdk/credential-provider-node@3.972.82)(@smithy/signature-v4@5.7.4)(google-auth-library@10.7.0(supports-color@9.4.0))(undici@8.12.4)(ws@8.21.3)(zod@4.6.6)
+      openai: 7.59.0(@aws-sdk/credential-provider-node@3.972.82)(@smithy/signature-v4@5.7.4)(google-auth-library@10.7.0(supports-color@9.4.0))(undici@8.12.4)(ws@8.23.1)(zod@4.6.6)
       partial-json: 0.1.7
     transitivePeerDependencies:
       - '@modelcontextprotocol/sdk'
@@ -34995,10 +34998,10 @@ snapshots:
     dependencies:
       quickjs-wasi: 3.6.2
 
-  '@earendil-works/pi-coding-agent@1.11.0(@modelcontextprotocol/sdk@1.32.2(supports-color@9.4.0)(zod@4.6.6))(@smithy/signature-v4@5.7.4)(google-auth-library@10.7.0(supports-color@9.4.0))(supports-color@9.4.0)(ws@8.21.3)(zod@4.6.6)':
+  '@earendil-works/pi-coding-agent@1.11.0(@modelcontextprotocol/sdk@1.32.2(supports-color@9.4.0)(zod@4.6.6))(@smithy/signature-v4@5.7.4)(google-auth-library@10.7.0(supports-color@9.4.0))(supports-color@9.4.0)(ws@8.23.1)(zod@4.6.6)':
     dependencies:
-      '@earendil-works/pi-agent-core': 1.11.0(@modelcontextprotocol/sdk@1.32.2(supports-color@9.4.0)(zod@4.6.6))(@smithy/signature-v4@5.7.4)(google-auth-library@10.7.0(supports-color@9.4.0))(supports-color@9.4.0)(undici@8.12.4)(ws@8.21.3)(zod@4.6.6)
-      '@earendil-works/pi-ai': 1.11.0(patch_hash=ea28b0076c337ea67a1d01770a0b0721856143f595eb6ce3db9ea5699bb899da)(@modelcontextprotocol/sdk@1.32.2(supports-color@9.4.0)(zod@4.6.6))(@smithy/signature-v4@5.7.4)(google-auth-library@10.7.0(supports-color@9.4.0))(supports-color@9.4.0)(undici@8.12.4)(ws@8.21.3)(zod@4.6.6)
+      '@earendil-works/pi-agent-core': 1.11.0(@modelcontextprotocol/sdk@1.32.2(supports-color@9.4.0)(zod@4.6.6))(@smithy/signature-v4@5.7.4)(google-auth-library@10.7.0(supports-color@9.4.0))(supports-color@9.4.0)(undici@8.12.4)(ws@8.23.1)(zod@4.6.6)
+      '@earendil-works/pi-ai': 1.11.0(patch_hash=ea28b0076c337ea67a1d01770a0b0721856143f595eb6ce3db9ea5699bb899da)(@modelcontextprotocol/sdk@1.32.2(supports-color@9.4.0)(zod@4.6.6))(@smithy/signature-v4@5.7.4)(google-auth-library@10.7.0(supports-color@9.4.0))(supports-color@9.4.0)(undici@8.12.4)(ws@8.23.1)(zod@4.6.6)
       '@earendil-works/pi-codemode': 1.11.0
       '@earendil-works/pi-mcp': 1.11.0
       '@earendil-works/pi-schema': 1.11.0
@@ -35577,13 +35580,13 @@ snapshots:
       '@fuman/io': 0.0.23
       '@fuman/utils': 0.0.23
 
-  '@fuman/node@0.0.23(ws@8.21.3)':
+  '@fuman/node@0.0.23(ws@8.23.1)':
     dependencies:
       '@fuman/io': 0.0.23
       '@fuman/net': 0.0.23
       '@fuman/utils': 0.0.23
     optionalDependencies:
-      ws: 8.21.3
+      ws: 8.23.1
 
   '@fuman/utils@0.0.23': {}
 
@@ -35592,7 +35595,7 @@ snapshots:
       google-auth-library: 10.7.0(supports-color@9.4.0)
       p-retry: 4.6.2
       protobufjs: 7.6.5
-      ws: 8.21.3
+      ws: 8.23.1
     optionalDependencies:
       '@modelcontextprotocol/sdk': 1.32.2(supports-color@9.4.0)(zod@4.6.6)
     transitivePeerDependencies:
@@ -37345,6 +37348,10 @@ snapshots:
   '@types/whatwg-mimetype@3.0.2': {}
 
   '@types/ws@8.18.1':
+    dependencies:
+      '@types/node': 26.6.11
+
+  '@types/ws@8.18.2':
     dependencies:
       '@types/node': 26.6.11
 
@@ -40979,22 +40986,22 @@ snapshots:
       powershell-utils: 0.2.1
       wsl-utils: 1.0.0
 
-  openai@7.59.0(@aws-sdk/credential-provider-node@3.972.82)(@smithy/signature-v4@5.7.4)(google-auth-library@10.7.0(supports-color@9.4.0))(undici@6.29.1)(ws@8.21.3)(zod@4.6.6):
+  openai@7.59.0(@aws-sdk/credential-provider-node@3.972.82)(@smithy/signature-v4@5.7.4)(google-auth-library@10.7.0(supports-color@9.4.0))(undici@6.29.1)(ws@8.23.1)(zod@4.6.6):
     optionalDependencies:
       '@aws-sdk/credential-provider-node': 3.972.82
       '@smithy/signature-v4': 5.7.4
       google-auth-library: 10.7.0(supports-color@9.4.0)
       undici: 6.29.1
-      ws: 8.21.3
+      ws: 8.23.1
       zod: 4.6.6
 
-  openai@7.59.0(@aws-sdk/credential-provider-node@3.972.82)(@smithy/signature-v4@5.7.4)(google-auth-library@10.7.0(supports-color@9.4.0))(undici@8.12.4)(ws@8.21.3)(zod@4.6.6):
+  openai@7.59.0(@aws-sdk/credential-provider-node@3.972.82)(@smithy/signature-v4@5.7.4)(google-auth-library@10.7.0(supports-color@9.4.0))(undici@8.12.4)(ws@8.23.1)(zod@4.6.6):
     optionalDependencies:
       '@aws-sdk/credential-provider-node': 3.972.82
       '@smithy/signature-v4': 5.7.4
       google-auth-library: 10.7.0(supports-color@9.4.0)
       undici: 8.12.4
-      ws: 8.21.3
+      ws: 8.23.1
       zod: 4.6.6
 
   opener@1.5.2: {}
@@ -42671,7 +42678,7 @@ snapshots:
 
   ws@8.21.0: {}
 
-  ws@8.21.3: {}
+  ws@8.23.1: {}
 
   wsl-utils@1.0.0:
     dependencies:

@@ -39,8 +39,8 @@
     "@deepseek-ai/dsh-credentials-local": "workspace:*"
   },
   "devDependencies": {
-    "ws": "^8.21.3",
-    "@types/ws": "^8.18.1",
+    "ws": "^8.23.1",
+    "@types/ws": "^8.18.2",
     "@deepseek-ai/dsh-api-gateway": "workspace:*",
     "@deepseek-ai/dsh-api-remote-access": "workspace:*",
     "@deepseek-ai/dsh-typert-registry": "workspace:*",
