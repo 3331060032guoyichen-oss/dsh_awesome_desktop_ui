@@ -35,7 +35,7 @@
     "@deepseek-ai/schemastery": "workspace:~",
     "@opentelemetry/api": "^1.9.1",
     "@opentelemetry/api-logs": "0.222.0",
-    "@opentelemetry/otlp-exporter-base": "0.222.0",
+    "@opentelemetry/otlp-exporter-base": "0.301.2",
     "@opentelemetry/resources": "2.11.0",
     "@opentelemetry/sdk-logs": "0.222.0",
     "@opentelemetry/core": "2.11.0",
