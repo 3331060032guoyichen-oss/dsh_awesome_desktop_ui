@@ -164,7 +164,7 @@ jobs:
           }
           "DSH_DESKTOP_PACKAGE_CACHE_DIR=$env:DSH_DESKTOP_PACKAGE_CACHE_DIR" >> $env:GITHUB_ENV
           "PNPM_CONFIG_STORE_DIR=$storeRoot" >> $env:GITHUB_ENV
-      - uses: actions/setup-dotnet@v5.4.0
+      - uses: actions/setup-dotnet@v6
         env:
           # The limited runner account cannot install under Program Files.
           DOTNET_INSTALL_DIR: ${{ runner.tool_cache }}/dotnet
