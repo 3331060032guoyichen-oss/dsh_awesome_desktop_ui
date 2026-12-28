@@ -45,7 +45,7 @@
     "react-dom": "^19.3.1",
     "anser": "^2.3.5",
     "katex": "^0.18.7",
-    "micromark-core-commonmark": "^2.0.3",
+    "micromark-core-commonmark": "^2.0.4",
     "micromark-util-character": "^2.1.1",
     "micromark-util-decode-string": "^2.0.1",
     "micromark-util-classify-character": "^2.0.1",
