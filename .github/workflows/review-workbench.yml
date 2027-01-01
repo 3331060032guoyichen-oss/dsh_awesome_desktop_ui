@@ -105,7 +105,7 @@ jobs:
           git -C objects.git -c credential.helper='!gh auth git-credential' fetch --no-tags --filter=blob:none --depth=1 \
             "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY.git" "$base" "$head"
           git -C objects.git diff --no-renames --name-only -z "$base" "$head" -- > "$RUNNER_TEMP/paths"
-      - uses: actions/setup-node@v7.0.0
+      - uses: actions/setup-node@v7
         with:
           node-version: '^24.22.3'
           package-manager-cache: false
@@ -190,7 +190,7 @@ jobs:
       - uses: pnpm/action-setup@v5.0.0
         with:
           package_json_file: candidate/package.json
-      - uses: actions/setup-node@v7.0.0
+      - uses: actions/setup-node@v7
         with:
           node-version: '^24.22.3'
           package-manager-cache: false
@@ -245,7 +245,7 @@ jobs:
           ref: ${{ env.CONTROL_REF }}
           persist-credentials: false
       - uses: pnpm/action-setup@v5.0.0
-      - uses: actions/setup-node@v7.0.0
+      - uses: actions/setup-node@v7
         with:
           node-version: '^24.22.3'
           package-manager-cache: false
