@@ -12,7 +12,10 @@ const { values } = parseArgs({ options: { unsigned: { type: 'boolean', default: 
 const target = resolveDesktopBuildTarget()
 const windows = target.startsWith('win-')
 const artifacts = desktopArtifactOutput(paths, { unsigned: values.unsigned, skipNotarization: values['skip-notarization'] }).directory
-const { executable, resources } = unpackedDesktopPaths(artifacts, target)
+const { executable: defaultExecutable, resources } = unpackedDesktopPaths(artifacts, target)
+const executable = windows && values.unsigned && process.env.DSH_DESKTOP_COMMUNITY_BUILD === '1'
+  ? join(dirname(defaultExecutable), 'DSH Awesome Desktop UI.exe')
+  : defaultExecutable
 const descriptor = await verifyDesktopRuntime(paths.dsh, readDesktopRuntime(paths.dsh).release.version,
   resolveDesktopPackageTarget(target))
 if (windows && !values.unsigned) await verifyWindowsCode(dirname(executable))

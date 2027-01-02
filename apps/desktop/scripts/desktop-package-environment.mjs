@@ -133,7 +133,9 @@ export function validateDesktopPackageEnvironment(environment, target, options =
     }
     return
   }
-  if (target.platform !== 'darwin' || !options.unsigned) resolveDesktopPolicyEnvironment(environment)
+  const community = target.platform === 'win32' && options.unsigned === true
+    && environment.DSH_DESKTOP_COMMUNITY_BUILD === '1' && environment.DSH_DESKTOP_APP_ID === 'com.dshawesome.desktopui'
+  if (!community && (target.platform !== 'darwin' || !options.unsigned)) resolveDesktopPolicyEnvironment(environment)
   if (target.platform === 'darwin') resolveMacOSPackageSettings(environment)
   else resolveWindowsPackageSettings(environment)
   if (options.unsigned) return

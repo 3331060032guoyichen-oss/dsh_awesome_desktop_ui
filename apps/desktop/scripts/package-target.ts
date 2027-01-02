@@ -357,11 +357,16 @@ async function main(): Promise<void> {
   if (invocation.skipNotarization) {
     process.stdout.write('desktop package: skipping notarization and stapling; internal debugging only, not qualified for distribution or update publishing\n')
   }
-  const environment = (target.platform !== 'win32' && invocation.unsigned)
+  const community = process.env.DSH_DESKTOP_COMMUNITY_BUILD === '1'
+  if (community && (target.platform !== 'win32' || !invocation.unsigned)) {
+    throw new Error('The community distribution requires an unsigned Windows build')
+  }
+  const environment = ((community || target.platform !== 'win32') && invocation.unsigned)
     ? localUnsignedPackageEnvironment()
     : loadDesktopPackageEnvironment(target.platform, process.env, APP_ROOT, {
       unsigned: invocation.unsigned, prepareOnly: invocation.prepareOnly,
     })
+  if (community) environment.DSH_DESKTOP_APP_ID = 'com.dshawesome.desktopui'
   const productVersion = packageVersion(join(APP_ROOT, 'package.json'), 'desktop package')
   // Release settings come from the selected configuration files, so the version this run publishes is an
   // argument; the environment variable below only carries it to the child processes that build.
