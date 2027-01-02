@@ -42,7 +42,7 @@
   },
   "devDependencies": {
     "@deepseek-ai/cordis": "workspace:~",
-    "@tanstack/react-virtual": "3.14.28",
+    "@tanstack/react-virtual": "3.14.32",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"
   },
