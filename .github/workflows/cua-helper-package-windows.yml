@@ -94,7 +94,7 @@ jobs:
           $keyBytes = [Text.Encoding]::UTF8.GetBytes("$env:GITHUB_SHA`n$sdk`n$scope")
           $buildKey = [Convert]::ToHexString([Security.Cryptography.SHA256]::HashData($keyBytes)).ToLowerInvariant()
           "build-key=$buildKey" >> $env:GITHUB_OUTPUT
-      - uses: actions/setup-node@v7.0.0
+      - uses: actions/setup-node@v7
         if: inputs.sign
         with:
           node-version: '^24.22.3'

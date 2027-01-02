@@ -104,7 +104,7 @@ jobs:
       - uses: pnpm/action-setup@v5.0.0
         with:
           dest: ${{ runner.temp }}/linux-pnpm-${{ github.run_id }}-${{ github.run_attempt }}
-      - uses: actions/setup-node@v7.0.0
+      - uses: actions/setup-node@v7
         with:
           node-version: '^24.22.3'
       - name: Validate selected source and adapter support
@@ -174,7 +174,7 @@ jobs:
         with:
           package_json_file: artifact-archiver/package.json
           dest: ${{ runner.temp }}/archive-pnpm-${{ github.run_id }}-${{ github.run_attempt }}
-      - uses: actions/setup-node@v7.0.0
+      - uses: actions/setup-node@v7
         with:
           node-version: '^24.22.3'
       - run: pnpm install --frozen-lockfile
