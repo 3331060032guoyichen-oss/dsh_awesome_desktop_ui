@@ -1,0 +1,89 @@
+name: Community Full Windows x64 v1.0.4
+on:
+  push:
+    branches: [build/community-full-104]
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: windows-2025
+    timeout-minutes: 135
+    defaults:
+      run:
+        shell: pwsh
+    env:
+      DSH_DESKTOP_COMMUNITY_BUILD: '1'
+      DSH_TELEMETRY_DISABLED: '1'
+      NODE_OPTIONS: '--max-old-space-size=6656'
+      DOTNET_CLI_TELEMETRY_OPTOUT: '1'
+      SOURCE_REV: 'e79c9510854214835ad4515aed44a4b97c926482'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ env.SOURCE_REV }}
+          persist-credentials: false
+          fetch-depth: 1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        with:
+          node-version: '24.22.3'
+          package-manager-cache: false
+      - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73
+        with:
+          dotnet-version: '10.0.x'
+      - name: Install pinned build tools and workspace dependencies
+        run: |
+          git config --global core.longpaths true
+          git config --global core.autocrlf false
+          git clone --local --quiet "$env:GITHUB_WORKSPACE" D:\d
+          if ($LASTEXITCODE) {throw 'Clone failed'}
+          Set-Location D:\d
+          if ((git rev-parse HEAD) -ne $env:SOURCE_REV) {throw 'Unexpected source revision'}
+          npm install -g pnpm@11.28.5 --no-audit --no-fund
+          if ($LASTEXITCODE) {throw 'pnpm bootstrap failed'}
+          pnpm -v
+          dotnet --version
+          Get-PSDrive -PSProvider FileSystem
+          pnpm install --frozen-lockfile --reporter=append-only
+      - name: Validate configuration and compile installer
+        working-directory: D:\d
+        run: |
+          pnpm --dir apps/desktop run package:win:x64:unsigned --check
+          if ($LASTEXITCODE) {throw 'Preflight failed'}
+          pnpm run package:desktop:win:x64:unsigned
+          if ($LASTEXITCODE) {throw 'Packaging failed'}
+      - name: Inspect installer and record checksums
+        working-directory: D:\d
+        run: |
+          $out = 'apps/desktop/.desktop-build/targets/win-x64/unsigned-artifacts'
+          $setup = @(Get-ChildItem -LiteralPath $out -File -Filter '*.exe')
+          if ($setup.Count -ne 1 -or $setup[0].Length -lt 100MB) {throw 'Expected one complete installer'}
+          if (!(Test-Path "$out/win-unpacked/DSH Awesome Desktop UI.exe")) {throw 'Unexpected product name'}
+          $env:ASAR = "$out/win-unpacked/resources/app.asar"
+          @'
+          const fs=require('node:fs'),assert=require('node:assert/strict')
+          const fd=fs.openSync(process.env.ASAR,'r')
+          function read(o,l){const b=Buffer.alloc(l);fs.readSync(fd,b,0,l,o);return b}
+          const h=read(0,16),files=JSON.parse(read(16,h.readUInt32LE(12))).files,p=files['package.json']
+          const m=JSON.parse(read(8+h.readUInt32LE(4)+Number(p.offset),p.size))
+          assert.equal(m.dshBuildCommit,process.env.SOURCE_REV)
+          assert.equal(m.dshDesktopAppId,'com.dshawesome.desktopui')
+          assert.equal(m.dshCommunityDistribution,'github-manual')
+          assert.equal(m.dshDesktopFeatures.officeConversion,true)
+          assert.equal(m.dshBuildDirty,false)
+          console.log('Verified',m.version,m.dshBuildCommit,m.dshDesktopAppId)
+          '@ | node
+          if ($LASTEXITCODE) {throw 'Metadata mismatch'}
+          $dest=New-Item -ItemType Directory -Path D:\output
+          $file='DSH-Awesome-Desktop-UI-v1.0.4-Windows-x64-Full-Setup.exe'
+          Copy-Item $setup[0].FullName "$dest/$file"
+          $hash=(Get-FileHash "$dest/$file").Hash.ToLowerInvariant()
+          "$hash  $file" | Set-Content "$dest/SHA256SUMS.txt" -Encoding utf8NoBOM
+          Write-Host "$file $hash"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: windows-full-104
+          path: D:\output
+          retention-days: 3
+          compression-level: 0
+          if-no-files-found: error
+
