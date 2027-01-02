@@ -16,7 +16,7 @@ jobs:
       DSH_TELEMETRY_DISABLED: '1'
       NODE_OPTIONS: '--max-old-space-size=6656'
       DOTNET_CLI_TELEMETRY_OPTOUT: '1'
-      SOURCE_REV: 'da084aac6fbc72c1f3a2e87be392480d47486175'
+      SOURCE_REV: '831c1bf766fee1c7cce029d21ccd69d1951b9317'
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
