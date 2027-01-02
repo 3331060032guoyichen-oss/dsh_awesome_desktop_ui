@@ -204,7 +204,7 @@ importers:
         version: link:packages/session/working-directory
       '@stylistic/eslint-plugin':
         specifier: ^6.0.1
-        version: 6.0.1(eslint@10.5.0(jiti@2.7.0)(supports-color@9.4.0))(oxlint@1.81.0(oxlint-tsgolint@7.0.2001))
+        version: 6.0.1(eslint@10.5.0(jiti@2.7.0)(supports-color@9.4.0))(oxlint@1.81.0(oxlint-tsgolint@7.0.2009))
       '@testing-library/dom':
         specifier: ^10.4.1
         version: 10.4.2
@@ -36968,7 +36968,7 @@ snapshots:
 
   '@standard-schema/spec@1.1.0': {}
 
-  '@stylistic/eslint-plugin@6.0.1(eslint@10.5.0(jiti@2.7.0)(supports-color@9.4.0))(oxlint@1.81.0(oxlint-tsgolint@7.0.2001))':
+  '@stylistic/eslint-plugin@6.0.1(eslint@10.5.0(jiti@2.7.0)(supports-color@9.4.0))(oxlint@1.81.0(oxlint-tsgolint@7.0.2009))':
     dependencies:
       '@eslint-community/eslint-utils': 4.10.1(eslint@10.5.0(jiti@2.7.0)(supports-color@9.4.0))
       '@typescript-eslint/types': 8.74.0
@@ -36977,7 +36977,7 @@ snapshots:
       picomatch: 4.0.7
     optionalDependencies:
       eslint: 10.5.0(jiti@2.7.0)(supports-color@9.4.0)
-      oxlint: 1.81.0(oxlint-tsgolint@7.0.2001)
+      oxlint: 1.81.0(oxlint-tsgolint@7.0.2009)
 
   '@swc/helpers@0.5.23':
     dependencies:
@@ -40679,7 +40679,7 @@ snapshots:
   micromark-factory-space@2.1.0:
     dependencies:
       micromark-util-character: 2.1.1
-      micromark-util-types: 2.0.2
+      micromark-util-types: 2.0.3
 
   micromark-factory-title@2.0.1:
     dependencies:
@@ -40728,7 +40728,7 @@ snapshots:
 
   micromark-util-edit-map@1.0.0:
     dependencies:
-      micromark-util-types: 2.0.2
+      micromark-util-types: 2.0.3
 
   micromark-util-encode@2.0.1: {}
 
